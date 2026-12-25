@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Built with Claude — Tyler Lahti</title>
+  <meta name="description" content="Real things I've built and figured out with Claude, what worked, and ideas you can borrow.">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://lahti.co/claude.html">
+  <meta property="og:url" content="https://lahti.co/claude.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Built with Claude — Tyler Lahti">
+  <meta property="og:description" content="Real projects, lessons learned, and ideas to borrow from an accountant who builds things with an AI assistant.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4622d'/%3E%3Cpath d='M4 25 L12 11 L17 19 L21 14 L28 25 Z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf8;
+      --ink: #1d1a17;
+      --ink-soft: #5a524a;
+      --line: #ddd5c7;
+      --accent: #c4622d;
+      --accent-ink: #a64f20;
+      --moss: #5f7350;
+      --shadow: 0 1px 2px rgba(29,26,23,.06), 0 8px 24px rgba(29,26,23,.06);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, monospace;
+      --max: 1120px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161412;
+        --surface: #1f1c19;
+        --ink: #f1ece3;
+        --ink-soft: #b2a898;
+        --line: #353029;
+        --accent: #e0814c;
+        --accent-ink: #f09a68;
+        --moss: #9db38b;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-body); background: var(--bg); color: var(--ink);
+      line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 6px; z-index: 10; }
+    .skip:focus { left: 8px; }
+
+    /* Nav (matches index.html) */
+    .nav {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; }
+    .brand span { color: var(--accent); }
+    .nav ul { list-style: none; display: flex; gap: 28px; }
+    .nav ul a { text-decoration: none; font-size: .92rem; color: var(--ink-soft); transition: color .2s; }
+    .nav ul a:hover, .nav ul a[aria-current] { color: var(--ink); }
+
+    /* Header */
+    .page-head { padding: 80px 0 56px; }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--moss); display: flex; align-items: center; gap: 10px; margin-bottom: 24px;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+    h1 {
+      font-family: var(--font-display); font-variation-settings: 'opsz' 144; font-weight: 800;
+      font-size: clamp(3rem, 9vw, 6.5rem); line-height: .95; letter-spacing: -0.035em;
+    }
+    h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+    .lede { max-width: 600px; margin-top: 24px; font-size: 1.15rem; color: var(--ink-soft); }
+
+    /* Sections */
+    section.block { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; margin-bottom: 40px; align-items: baseline; }
+    .section-num { font-family: var(--font-mono); font-size: .8rem; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; }
+    h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em; }
+    h2 + p { color: var(--ink-soft); margin-top: 12px; max-width: 560px; }
+    .tag { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+
+    /* Project cards */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; list-style: none; }
+    .project {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 28px 28px 26px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .project h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.01em; margin: 6px 0 10px; }
+    .project > p { color: var(--ink-soft); }
+    .project ul { margin: 14px 0 0 1.1em; color: var(--ink-soft); font-size: .96rem; }
+    .project li + li { margin-top: 4px; }
+    .takeaway {
+      margin-top: auto; padding-top: 18px; font-size: .94rem;
+    }
+    .takeaway span {
+      display: block; border-top: 1px dashed var(--line); padding-top: 14px;
+    }
+    .takeaway b { font-family: var(--font-mono); font-weight: 500; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--moss); margin-right: 6px; }
+
+    /* Smaller things */
+    .small-head { margin: 56px 0 20px; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.01em; }
+    .smalls { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; border-top: 1px solid var(--line); }
+    .smalls li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: .97rem; }
+    .smalls b { color: var(--ink); font-weight: 600; }
+    .smalls a { color: var(--accent-ink); font-weight: 500; text-decoration: none; }
+    .smalls a:hover { text-decoration: underline; }
+
+    /* Lessons */
+    .lessons { list-style: none; counter-reset: l; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; }
+    .lessons li { counter-increment: l; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; }
+    .lessons li::before {
+      content: counter(l, decimal-leading-zero); grid-row: span 2;
+      font-family: var(--font-mono); font-size: .85rem; color: var(--accent-ink); padding-top: 4px;
+    }
+    .lessons h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
+    .lessons p { color: var(--ink-soft); font-size: .98rem; }
+
+    /* Prompts to borrow */
+    .prompts { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .prompts li { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 18px 20px; }
+    .prompts q { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.35; quotes: '\201C' '\201D'; }
+    .prompts p { color: var(--ink-soft); font-size: .9rem; margin-top: 8px; }
+
+    .note { margin-top: 48px; color: var(--ink-soft); font-size: .92rem; max-width: 640px; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-soft); font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--ink); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .page-head .eyebrow, .page-head h1, .page-head .lede { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .page-head h1 { animation-delay: .08s; }
+    .page-head .lede { animation-delay: .18s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media (max-width: 900px) {
+      .section-head { grid-template-columns: 1fr; gap: 10px; }
+      .projects, .lessons, .prompts, .smalls { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      .nav ul { gap: 18px; }
+      .nav ul li:nth-child(n+3):not(.keep) { display: none; }
+      .page-head { padding: 56px 0 40px; }
+      section.block { padding: 56px 0; }
+      .project { padding: 22px 20px; }
+    }
+    @media (max-width: 420px) {
+      .nav ul li:nth-child(n+2):not(.keep) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap">
+      <a class="brand" href="index.html">Tyler Lahti<span>.</span></a>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#adventures">Adventures</a></li>
+        <li><a href="index.html#photos">Photos</a></li>
+        <li><a href="index.html#elsewhere">Elsewhere</a></li>
+        <li class="keep"><a href="reading.html">Reading</a></li>
+        <li class="keep"><a href="claude.html" aria-current="page">Claude</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-head" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Side projects</p>
+      <h1>Built with <em>Claude.</em></h1>
+      <p class="lede">I'm an accountant, not a developer. Lately I've been using Claude, an AI assistant, to build and fix things I'd normally put off or pay someone for. Here's what I've made, what I've learned, and a few ideas you can borrow.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- To add a project: copy one <li class="project"> block below and change the text. -->
+    <section class="block" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">01 — Projects</span>
+          <div>
+            <h2>Things I've built</h2>
+            <p>Real projects, from the house to city hall, all done by describing what I wanted in plain English. Details are kept general on purpose.</p>
+          </div>
+        </div>
+        <ul class="projects">
+          <li class="project">
+            <span class="tag">Home · Automation</span>
+            <h3>A house that runs itself (mostly)</h3>
+            <p>I described our smart-home gear and how our days go, and Claude wrote a step-by-step playbook of 26 automations I could build in an afternoon:</p>
+            <ul>
+              <li>Last one out: lights off, doors locked, garage closed, thermostat set back</li>
+              <li>Stopping my morning alarm starts a "good morning" scene</li>
+              <li>A nightly check that pings me only if the garage is still open</li>
+              <li>Phone shortcuts to scan and file a document, or add a to-do by voice</li>
+            </ul>
+            <p class="takeaway"><span><b>Best part</b>It explained which steps need a tap to confirm (unlocking, opening) and why, so nothing surprised me.</span></p>
+          </li>
+          <li class="project">
+            <span class="tag">Email · Paperwork</span>
+            <h3>An email assistant with ground rules</h3>
+            <p>I set up a separate inbox that only sees what I forward to it. When I say "check email," Claude reads the new messages and handles each one:</p>
+            <ul>
+              <li>Statements get filed into folders with consistent names</li>
+              <li>Continuing-education certificates are saved and logged toward my license hours</li>
+              <li>Anything that needs a reply gets drafted for me to approve</li>
+            </ul>
+            <p class="takeaway"><span><b>Best part</b>The ground rules: it drafts before it sends, never types passwords, and never deletes. Unwanted files go to a "to delete" folder.</span></p>
+          </li>
+          <li class="project">
+            <span class="tag">Local government</span>
+            <h3>City hall, in plain English</h3>
+            <p>Our city posts meeting agendas and minutes online, but they're dense. Each week Claude turns them into a one-page digest: a "short version" up top, then each meeting with what passed, the vote counts, and what's coming next, with links to the source documents.</p>
+            <p class="takeaway"><span><b>Best part</b>It's honest about gaps. When only an agenda is posted, it says the outcome isn't known yet instead of guessing.</span></p>
+          </li>
+          <li class="project">
+            <span class="tag">Home · Planning</span>
+            <h3>A maintenance calendar for our climate</h3>
+            <p>Instead of a generic checklist, Claude built a year-round schedule around our local weather: pollen season, storm season, humid summers and the occasional hard freeze. It's split into monthly checks, quarterly tasks and seasonal projects.</p>
+            <p style="margin-top:10px;color:var(--ink-soft)">It came as a calendar file. Each reminder lands on a Saturday morning with its checklist in the notes.</p>
+            <p class="takeaway"><span><b>Best part</b>It caught timing I'd never have known, like doing gutters <em>after</em> the pine pollen is done.</span></p>
+          </li>
+          <li class="project">
+            <span class="tag">This site</span>
+            <h3>A reading list that updates itself</h3>
+            <p>The <a href="reading.html">Reading page</a> stays current because I just tell Claude things like "I finished this one, I liked it, and I started that one."</p>
+            <p style="margin-top:10px;color:var(--ink-soft)">It looks up the exact title, author and year (and corrected my spelling of one), updates the page, checks it looks right, and gets it ready to publish. I approve it with a tap from my phone.</p>
+            <p class="takeaway"><span><b>Best part</b>It even suggested dropping a book to keep the shelf grid tidy, and left the choice to me.</span></p>
+          </li>
+          <li class="project">
+            <span class="tag">Email · Explainers</span>
+            <h3>Decoding a cryptic email report</h3>
+            <p>I got an email with an attachment full of technical gibberish about my email domain. I uploaded it and got back a plain-English answer: it's a routine security report, everything passed, and here's the one optional setting worth tightening later.</p>
+            <p class="takeaway"><span><b>Best part</b>Turned "should I be worried?" into "nope, and here's why" in a minute.</span></p>
+          </li>
+        </ul>
+
+        <h3 class="small-head">Smaller things</h3>
+        <ul class="smalls">
+          <li><b>A weekly dinner plan</b> for the week ahead.</li>
+          <li><b>Recipe pages for the kitchen.</b> Big text and tap-to-check steps. <a href="https://claude.ai/artifact/Uq82s8iDLeYk3R7ktRcaCR" target="_blank" rel="noopener">Try the brownies →</a></li>
+          <li><b>A lift log</b> for tracking strength workouts.</li>
+          <li><b>A personal to-do list</b> with repeating tasks and seasonal yard reminders.</li>
+          <li><b>A holiday gift tracker</b> for gift ideas and budgets.</li>
+          <li><b>A "best of" from years of old social posts,</b> pulled into one short read.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="lessons">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">02 — Lessons</span>
+          <div>
+            <h2>What I've learned</h2>
+            <p>Habits that made the difference between "neat demo" and "actually useful."</p>
+          </div>
+        </div>
+        <ol class="lessons">
+          <li>
+            <h3>Describe the outcome, not the steps</h3>
+            <p>"Make me a maintenance calendar for my climate" got me further than any checklist I could have written.</p>
+          </li>
+          <li>
+            <h3>Ask for suggestions, then pick</h3>
+            <p>Some of the best additions were ideas I'd never have asked for. I said yes to some and skipped others.</p>
+          </li>
+          <li>
+            <h3>You're the source of truth</h3>
+            <p>It flagged facts it couldn't verify instead of guessing, and asked me to confirm them. When it got a local detail wrong, a one-line correction fixed it.</p>
+          </li>
+          <li>
+            <h3>Nothing goes live until you approve it</h3>
+            <p>Every change waits for me to review and publish it, so experimenting feels safe.</p>
+          </li>
+          <li>
+            <h3>Bring the error message</h3>
+            <p>When something breaks, pasting the exact error message gets a diagnosis and a fix, not a guess.</p>
+          </li>
+          <li>
+            <h3>Keep personal details out</h3>
+            <p>It's careful with private info by default. I still keep names, addresses and accounts off anything public, including this page.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="ideas">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">03 — Ideas</span>
+          <div>
+            <h2>Prompts you can borrow</h2>
+            <p>Starting points that worked for me. Swap in your own details.</p>
+          </div>
+        </div>
+        <ul class="prompts">
+          <li><q>Summarize this week's city meeting agendas and minutes in plain English, with links to the sources.</q><p>Ask it to say what's still unknown rather than guess.</p></li>
+          <li><q>Here's a file I don't understand. What is it, and do I need to do anything?</q><p>Works for reports, statements, notices and confusing attachments.</p></li>
+          <li><q>I finished [book] and liked it. Now I'm reading [book]. Update my page.</q><p>Small, regular updates are where it saves the most time.</p></li>
+          <li><q>Here's how our house is set up. Suggest automations, and give me step-by-step instructions for each.</q><p>List your devices and a typical day, and let it come up with ideas.</p></li>
+          <li><q>Make me a home maintenance calendar for my climate, as a file I can import.</q><p>Name your region and house features (fireplace, lawn, water heater) to get a schedule that fits.</p></li>
+          <li><q>Set this up so I can update it myself without touching code.</q><p>Ask for this early, so you're never stuck waiting on anyone.</p></li>
+        </ul>
+        <p class="note">Written from my own experience, with Claude's help. Not sponsored, just sharing what's worked. Built something similar? <a href="index.html#elsewhere" style="color:var(--accent-ink);font-weight:500;text-decoration:none">I'd love to hear about it →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Tyler Lahti.</span>
+      <span><a href="index.html">Home</a> · <a href="reading.html">Reading</a> · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </footer>
+</body>
+</html>

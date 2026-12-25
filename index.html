@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyler Lahti — Trail Runner, Peak Bagger, Drone Photographer</title>
+  <meta name="description" content="Tyler Lahti: Atlanta-area accountant, trail runner, ultrarunner, drone photographer, and peak bagger.">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://lahti.co/">
+  <meta property="og:url" content="https://lahti.co/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tyler Lahti">
+  <meta property="og:description" content="Trail runner. Ultrarunner. Drone photographer. Peak bagger.">
+  <meta property="og:image" content="https://live.staticflickr.com/65535/51836169426_e3ae10142a_k.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4622d'/%3E%3Cpath d='M4 25 L12 11 L17 19 L21 14 L28 25 Z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf8;
+      --ink: #1d1a17;
+      --ink-soft: #5a524a;
+      --line: #ddd5c7;
+      --accent: #c4622d;      /* trail clay */
+      --accent-ink: #a64f20;
+      --moss: #5f7350;
+      --topo: rgba(29, 26, 23, 0.09);
+      --shadow: 0 1px 2px rgba(29,26,23,.06), 0 8px 24px rgba(29,26,23,.06);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, monospace;
+      --max: 1120px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161412;
+        --surface: #1f1c19;
+        --ink: #f1ece3;
+        --ink-soft: #b2a898;
+        --line: #353029;
+        --accent: #e0814c;
+        --accent-ink: #f09a68;
+        --moss: #9db38b;
+        --topo: rgba(241, 236, 227, 0.07);
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 6px; z-index: 10; }
+    .skip:focus { left: 8px; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(1.4) blur(10px);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid transparent;
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; }
+    .brand span { color: var(--accent); }
+    .nav ul { list-style: none; display: flex; gap: 28px; }
+    .nav ul a { text-decoration: none; font-size: .92rem; color: var(--ink-soft); transition: color .2s; }
+    .nav ul a:hover { color: var(--ink); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; padding: 96px 0 112px; }
+    .topo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      fill: none; stroke: var(--topo); stroke-width: 1.2;
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--moss); display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-variation-settings: 'opsz' 144;
+      font-weight: 800;
+      font-size: clamp(3.4rem, 11vw, 8.5rem);
+      line-height: .92;
+      letter-spacing: -0.035em;
+    }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+    .roles { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 0; list-style: none; }
+    .roles li {
+      font-size: .92rem; font-weight: 500; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+    }
+    .hero p.lede { max-width: 540px; margin-top: 28px; font-size: 1.15rem; color: var(--ink-soft); }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-weight: 500; font-size: .95rem; padding: 12px 20px; border-radius: 10px;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost { border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--ink-soft); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; margin-bottom: 40px; align-items: baseline; }
+    .section-num { font-family: var(--font-mono); font-size: .8rem; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; }
+    h2 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;
+    }
+    h2 + p { color: var(--ink-soft); margin-top: 12px; max-width: 560px; }
+    .section-body { margin-left: 252px; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+    .about-text p { font-size: 1.15rem; line-height: 1.7; }
+    .about-text p + p { margin-top: 1em; color: var(--ink-soft); }
+    .facts { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px 22px; }
+    .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .facts div:last-child { border-bottom: 0; }
+    .facts dt { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; }
+    .facts dd { font-weight: 500; text-align: right; }
+    .facts .fact-note { font-weight: 400; font-size: .88rem; color: var(--ink-soft); }
+
+    /* Feature: FKT highlight */
+    .feature {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 0;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+      box-shadow: var(--shadow); text-decoration: none; margin-bottom: 20px;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .feature:hover { transform: translateY(-3px); }
+    .feature-text { padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+    .tag {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--accent-ink);
+    }
+    .feature h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; line-height: 1.1; margin-top: 10px; letter-spacing: -0.01em; }
+    .feature p { color: var(--ink-soft); margin-top: 12px; }
+    .feature .more { font-weight: 500; display: inline-flex; gap: 8px; align-items: center; }
+    .feature .more svg { width: 16px; height: 16px; transition: transform .25s; }
+    .feature:hover .more svg { transform: translateX(4px); }
+    .feature-art {
+      position: relative; min-height: 260px;
+      background:
+        radial-gradient(circle at 70% 30%, rgba(224,129,76,.12), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 32px),
+        #1f1c18;
+    }
+    .feature-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .route-glow { fill: none; stroke: rgba(224,129,76,.25); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+    .route-line { fill: none; stroke: #f0a070; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .route-start { fill: #1f1c18; stroke: #f4f1ea; stroke-width: 2.5; }
+    .route-end { fill: #f4f1ea; stroke: #1f1c18; stroke-width: 2.5; }
+    .route-label { fill: #f4f1ea; font: 500 14px var(--font-mono); letter-spacing: .04em; opacity: .85; }
+    .route-dot { fill: #e0814c; stroke: #fff; stroke-width: 2.5; opacity: 0; transition: opacity .15s; }
+    .route-dot.active { opacity: 1; }
+
+    /* Route panel: stats + elevation profile */
+    .route-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 28px 32px 22px; margin-bottom: 20px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .stats dt { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+    .stats dd { font-family: var(--font-display); font-weight: 600; font-size: 1.85rem; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .stats dd span { font-family: var(--font-body); font-size: .9rem; font-weight: 500; color: var(--ink-soft); letter-spacing: 0; }
+    .profile { margin: 20px 0 0; }
+    .profile figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; margin-bottom: 8px; }
+    .profile figcaption > span:first-child { font-weight: 500; }
+    .readout { font-family: var(--font-mono); font-size: .8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    #profile { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; overflow: visible; }
+    #profile .grid line { stroke: var(--line); stroke-width: 1; }
+    #profile text { fill: var(--ink-soft); font: 12px var(--font-mono); }
+    #profile .area { fill: var(--accent); opacity: .14; }
+    #profile .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+    #profile .cross { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+    #profile .cross-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; opacity: 0; }
+    #profile.active .cross, #profile.active .cross-dot { opacity: 1; }
+    .table-view { margin-top: 14px; font-size: .9rem; }
+    .table-view summary { cursor: pointer; color: var(--ink-soft); width: fit-content; }
+    .table-view table { margin-top: 12px; border-collapse: collapse; width: 100%; max-width: 420px; font-variant-numeric: tabular-nums; }
+    .table-view th, .table-view td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--line); }
+    .table-view th:first-child, .table-view td:first-child { text-align: left; }
+    .table-view th { font-weight: 500; color: var(--ink-soft); }
+    .source { margin-top: 14px; font-size: .82rem; color: var(--ink-soft); }
+
+    /* Log list */
+    .log { list-style: none; border-top: 1px solid var(--line); }
+    .log li { border-bottom: 1px solid var(--line); }
+    .log a {
+      display: grid; grid-template-columns: 140px 1fr auto; gap: 20px; align-items: center;
+      padding: 22px 4px; text-decoration: none; transition: padding .25s, background .25s;
+    }
+    .log a:hover { padding-left: 14px; padding-right: 14px; background: var(--surface); }
+    .log .kind { font-family: var(--font-mono); font-size: .78rem; color: var(--moss); text-transform: uppercase; letter-spacing: .06em; }
+    .log .title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+    .log .desc { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: var(--ink-soft); margin-top: 2px; letter-spacing: 0; }
+    .log .arrow { width: 20px; height: 20px; color: var(--ink-soft); transition: transform .25s, color .25s; }
+    .log a:hover .arrow { transform: translate(3px, -3px); color: var(--accent); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 220px; gap: 14px; }
+    .shot {
+      position: relative; border-radius: 14px; overflow: hidden; margin: 0;
+      background: linear-gradient(135deg, #3b4a36, #2a2520);
+    }
+    .shot:nth-child(1) { grid-column: span 4; grid-row: span 2; }
+    .shot:nth-child(2) { grid-column: span 2; }
+    .shot:nth-child(3) { grid-column: span 2; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .shot:hover img { transform: scale(1.05); }
+    .shot figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px;
+      background: linear-gradient(to top, rgba(0,0,0,.7), transparent);
+      color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 12px;
+    }
+    .shot .place { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+    .shot .credit { font-family: var(--font-mono); font-size: .7rem; opacity: .8; text-align: right; }
+    .gallery-foot { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--ink-soft); font-size: .95rem; }
+    .gallery-foot a { color: var(--accent-ink); font-weight: 500; text-decoration: none; }
+    .gallery-foot a:hover { text-decoration: underline; }
+
+    /* Elsewhere */
+    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .link-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px;
+      text-decoration: none; display: flex; flex-direction: column; gap: 6px;
+      transition: transform .25s, border-color .25s;
+    }
+    .link-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .link-card .icon { width: 28px; height: 28px; color: var(--accent); margin-bottom: 14px; }
+    .link-card strong { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+    .link-card span { color: var(--ink-soft); font-size: .95rem; }
+    .link-card .handle { font-family: var(--font-mono); font-size: .8rem; margin-top: auto; padding-top: 14px; color: var(--ink-soft); }
+
+    /* Contact */
+    .contact {
+      margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px;
+    }
+    .contact strong { display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+    .contact span { color: var(--ink-soft); }
+    .contact .btn span { color: inherit; }
+    .contact > div { flex: 1 1 320px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-soft); font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--ink); }
+
+    /* Entrance motion */
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .hero .eyebrow, .hero h1, .hero .roles, .hero .lede, .hero .cta { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero h1 { animation-delay: .08s; }
+    .hero .roles { animation-delay: .18s; }
+    .hero .lede { animation-delay: .26s; }
+    .hero .cta { animation-delay: .34s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .section-head { grid-template-columns: 1fr; gap: 10px; }
+      .section-body { margin-left: 0; }
+      .feature { grid-template-columns: 1fr; }
+      .feature-art { min-height: 180px; order: -1; }
+      .links { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .about { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      .nav ul { gap: 18px; }
+      .nav ul li:nth-child(n+3):not(.keep) { display: none; }
+      .hero { padding: 64px 0 80px; }
+      section.block { padding: 64px 0; }
+      .feature-text { padding: 26px; }
+      .route-panel { padding: 22px 18px 18px; }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+      .stats dd { font-size: 1.3rem; }
+      #profile text { font-size: 24px; }
+      .log a { grid-template-columns: 1fr auto; gap: 4px 12px; }
+      .log .kind { grid-column: 1 / -1; }
+      .log .arrow { grid-row: 2; grid-column: 2; }
+      .gallery { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+      .shot:nth-child(n) { grid-column: auto; grid-row: auto; }
+      .links { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .nav ul li:nth-child(n+2):not(.keep) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap">
+      <a class="brand" href="#top">Tyler Lahti<span>.</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#adventures">Adventures</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#elsewhere">Elsewhere</a></li>
+        <li class="keep"><a href="reading.html">Reading</a></li>
+        <li class="keep"><a href="claude.html">Claude</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <svg class="topo" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M1022 260 L1023 263 L1023 266 L1022 268 L1021 271 L1019 274 L1017 276 L1014 278 L1012 280 L1009 281 L1006 283 L1003 284 L1000 286 L997 287 L994 288 L990 289 L987 289 L983 289 L980 289 L977 289 L973 289 L970 288 L967 287 L963 286 L960 286 L957 285 L954 283 L950 282 L947 280 L945 278 L943 276 L941 273 L940 271 L940 268 L940 265 L941 263 L941 260 L942 258 L943 255 L944 253 L945 250 L945 248 L946 246 L947 243 L949 241 L951 238 L953 236 L956 234 L959 233 L962 232 L966 231 L969 230 L973 229 L976 229 L980 229 L984 229 L987 229 L991 230 L994 231 L997 232 L1000 234 L1003 236 L1005 238 L1007 240 L1009 242 L1010 244 L1012 246 L1013 248 L1015 250 L1017 253 L1019 255 L1021 257Z"/>
+<path d="M1076 260 L1077 266 L1077 273 L1076 279 L1073 285 L1068 291 L1063 296 L1057 300 L1051 304 L1045 308 L1038 311 L1032 315 L1025 318 L1018 321 L1011 323 L1003 325 L996 326 L988 327 L980 326 L972 326 L965 325 L957 323 L950 322 L942 320 L934 318 L927 316 L919 314 L912 310 L906 306 L900 302 L895 296 L892 290 L890 284 L890 278 L891 272 L892 266 L894 260 L895 255 L897 249 L898 244 L900 238 L901 233 L903 227 L905 221 L909 216 L913 210 L919 206 L925 202 L932 198 L939 195 L947 193 L955 192 L963 190 L972 190 L980 189 L988 190 L997 191 L1005 192 L1012 195 L1019 198 L1026 202 L1031 206 L1036 211 L1040 215 L1044 220 L1048 225 L1052 229 L1056 234 L1060 238 L1065 243 L1069 248 L1073 254Z"/>
+<path d="M1131 260 L1133 270 L1132 280 L1129 290 L1124 299 L1117 307 L1108 315 L1099 322 L1090 328 L1080 334 L1070 340 L1061 345 L1050 350 L1040 355 L1028 358 L1017 361 L1005 363 L992 364 L980 364 L968 363 L956 361 L944 359 L932 357 L920 355 L908 352 L896 349 L884 344 L873 339 L863 333 L855 325 L848 316 L844 307 L842 297 L842 287 L843 278 L845 269 L847 260 L850 252 L852 243 L853 235 L855 226 L856 217 L859 208 L863 199 L868 191 L875 182 L884 175 L894 169 L905 164 L917 159 L929 156 L941 153 L954 151 L967 150 L980 150 L993 150 L1006 151 L1018 154 L1030 158 L1041 163 L1051 170 L1059 176 L1066 184 L1073 191 L1079 198 L1085 205 L1092 212 L1099 219 L1107 226 L1114 233 L1121 242 L1127 250Z"/>
+<path d="M1187 260 L1188 274 L1187 287 L1182 300 L1174 312 L1164 324 L1153 334 L1141 343 L1128 352 L1115 360 L1102 368 L1089 376 L1075 382 L1061 389 L1046 394 L1030 397 L1013 400 L997 401 L980 401 L964 399 L947 398 L931 395 L915 393 L898 390 L881 386 L865 382 L849 376 L834 369 L820 359 L809 349 L801 336 L797 323 L794 310 L795 297 L797 284 L800 272 L802 260 L805 249 L806 237 L808 226 L809 214 L811 202 L814 189 L820 177 L827 165 L837 154 L849 144 L863 136 L878 129 L894 123 L910 119 L927 115 L945 112 L962 110 L980 109 L998 110 L1015 112 L1032 116 L1048 122 L1062 129 L1075 138 L1086 148 L1096 158 L1105 167 L1114 177 L1123 186 L1133 195 L1143 204 L1154 213 L1164 223 L1174 235 L1182 247Z"/>
+<path d="M1243 260 L1244 277 L1241 294 L1234 310 L1223 326 L1210 340 L1196 352 L1181 364 L1166 375 L1150 386 L1134 396 L1118 406 L1101 415 L1082 423 L1063 429 L1043 434 L1022 437 L1001 438 L980 438 L959 436 L938 434 L918 432 L897 429 L875 426 L854 422 L833 416 L812 408 L793 398 L777 386 L764 372 L755 356 L750 339 L749 322 L750 306 L752 290 L755 275 L758 260 L760 246 L761 231 L762 217 L763 201 L765 186 L769 170 L776 154 L786 139 L799 126 L814 114 L832 103 L851 94 L871 87 L892 81 L913 76 L935 72 L958 70 L980 69 L1002 70 L1025 73 L1046 78 L1065 86 L1083 96 L1099 108 L1113 120 L1125 132 L1137 144 L1148 155 L1161 166 L1174 177 L1188 188 L1202 200 L1216 213 L1228 228 L1238 243Z"/>
+<path d="M1300 260 L1300 281 L1294 301 L1284 320 L1271 338 L1255 355 L1238 370 L1220 385 L1203 398 L1184 411 L1166 424 L1147 436 L1126 447 L1104 457 L1080 464 L1056 470 L1031 473 L1005 474 L980 474 L955 473 L930 472 L904 470 L878 467 L852 463 L825 458 L799 451 L775 441 L752 429 L734 413 L720 395 L710 375 L706 355 L705 334 L706 314 L709 295 L712 277 L715 260 L716 243 L716 225 L715 207 L716 189 L718 170 L723 150 L732 131 L744 114 L760 97 L779 83 L801 71 L824 60 L848 51 L874 43 L899 37 L926 32 L953 29 L980 28 L1007 29 L1034 34 L1059 41 L1083 51 L1104 64 L1122 78 L1139 92 L1154 107 L1168 120 L1183 134 L1199 146 L1217 159 L1235 172 L1253 186 L1270 203 L1284 220 L1294 240Z"/>
+<path d="M1356 260 L1354 284 L1346 308 L1334 330 L1317 351 L1299 370 L1279 388 L1259 405 L1239 421 L1219 437 L1198 452 L1175 466 L1151 479 L1125 490 L1098 499 L1069 505 L1039 509 L1010 511 L980 512 L950 511 L921 510 L890 508 L859 506 L828 502 L796 496 L765 487 L737 475 L712 459 L691 440 L676 418 L667 394 L662 370 L662 346 L664 323 L667 301 L670 280 L671 260 L671 240 L669 219 L668 198 L668 176 L670 153 L677 130 L688 108 L703 88 L722 69 L745 53 L770 38 L797 26 L826 15 L855 6 L885 -2 L916 -8 L948 -12 L980 -13 L1012 -11 L1043 -5 L1072 5 L1099 17 L1123 32 L1145 48 L1164 65 L1182 81 L1200 97 L1219 111 L1239 126 L1261 140 L1283 155 L1305 172 L1325 192 L1341 213 L1352 236Z"/>
+<path d="M1412 260 L1408 288 L1397 315 L1382 340 L1362 363 L1341 385 L1319 405 L1297 425 L1275 444 L1253 462 L1229 480 L1204 497 L1176 512 L1146 524 L1115 534 L1082 541 L1048 545 L1014 548 L980 549 L946 549 L911 549 L876 548 L840 546 L803 542 L766 534 L731 524 L699 508 L671 489 L649 466 L634 440 L625 412 L621 384 L621 357 L624 331 L626 306 L628 283 L627 260 L625 237 L622 213 L619 188 L619 163 L622 136 L630 110 L643 85 L661 62 L684 41 L711 22 L740 6 L771 -9 L803 -21 L836 -32 L871 -42 L906 -49 L943 -53 L980 -54 L1017 -51 L1052 -43 L1085 -31 L1116 -16 L1143 1 L1167 20 L1189 39 L1211 56 L1232 73 L1255 89 L1280 104 L1307 120 L1333 138 L1359 158 L1381 180 L1398 205 L1409 232Z"/>
+<path d="M1467 260 L1460 291 L1447 321 L1428 349 L1406 375 L1383 399 L1359 422 L1335 444 L1312 466 L1287 487 L1261 508 L1232 527 L1201 543 L1167 557 L1131 568 L1094 576 L1056 581 L1018 584 L980 586 L941 588 L902 589 L861 589 L819 587 L777 582 L735 574 L696 561 L660 542 L630 519 L608 491 L592 461 L584 429 L581 398 L582 367 L584 339 L586 311 L586 286 L583 260 L578 234 L573 207 L569 179 L569 149 L573 119 L583 90 L599 62 L620 36 L647 13 L677 -8 L709 -26 L744 -43 L780 -57 L818 -71 L856 -81 L897 -90 L938 -94 L980 -94 L1021 -90 L1061 -80 L1098 -66 L1132 -48 L1162 -29 L1189 -8 L1214 12 L1239 31 L1265 49 L1293 65 L1323 82 L1355 100 L1386 120 L1415 143 L1439 169 L1457 198 L1466 228Z"/>
+<path d="M1521 260 L1511 294 L1494 327 L1472 358 L1448 386 L1423 413 L1398 439 L1373 464 L1348 489 L1321 513 L1292 536 L1260 557 L1226 575 L1188 590 L1148 602 L1107 611 L1065 617 L1023 621 L980 625 L937 628 L892 630 L846 631 L798 630 L751 625 L704 614 L660 598 L622 576 L591 548 L568 516 L553 481 L545 446 L543 411 L544 377 L546 346 L546 317 L543 288 L537 260 L530 231 L523 200 L518 168 L518 135 L523 102 L536 70 L555 39 L580 11 L610 -14 L643 -37 L679 -58 L717 -77 L757 -94 L799 -109 L842 -121 L887 -130 L933 -135 L980 -134 L1026 -128 L1070 -116 L1110 -99 L1147 -79 L1180 -58 L1210 -36 L1239 -14 L1269 5 L1300 23 L1333 41 L1369 58 L1405 78 L1440 101 L1472 127 L1498 157 L1515 190 L1523 225Z"/>
+<path d="M1574 260 L1560 298 L1540 333 L1516 366 L1489 397 L1463 427 L1437 455 L1411 483 L1384 511 L1355 538 L1323 563 L1288 586 L1250 606 L1208 622 L1164 635 L1119 645 L1073 652 L1027 658 L980 664 L932 669 L882 673 L830 675 L777 674 L723 668 L672 655 L625 636 L584 609 L552 577 L529 540 L515 501 L509 462 L507 423 L507 387 L507 354 L505 322 L499 291 L490 260 L480 228 L472 194 L466 158 L466 121 L474 85 L489 50 L511 17 L539 -14 L573 -42 L610 -67 L649 -90 L691 -111 L734 -130 L780 -147 L828 -161 L877 -171 L929 -175 L980 -173 L1030 -165 L1078 -151 L1122 -132 L1162 -109 L1198 -86 L1232 -63 L1265 -41 L1299 -22 L1336 -3 L1375 15 L1416 34 L1458 56 L1497 81 L1531 111 L1557 145 L1573 182 L1579 221Z"/>
+<path d="M1625 260 L1608 301 L1584 339 L1558 375 L1530 408 L1502 440 L1475 472 L1448 503 L1420 533 L1389 563 L1354 591 L1316 615 L1274 637 L1228 654 L1180 668 L1132 679 L1082 688 L1032 696 L980 704 L927 711 L871 717 L813 720 L754 719 L696 711 L640 696 L590 673 L548 642 L515 604 L493 563 L480 520 L473 477 L471 436 L471 397 L468 362 L462 328 L453 294 L441 260 L429 224 L418 187 L413 147 L414 107 L424 68 L442 30 L468 -6 L500 -39 L536 -69 L577 -96 L619 -122 L664 -145 L711 -167 L761 -186 L813 -201 L868 -211 L924 -215 L980 -211 L1034 -201 L1086 -184 L1133 -162 L1176 -138 L1215 -114 L1253 -90 L1291 -69 L1331 -50 L1373 -31 L1419 -13 L1466 8 L1513 32 L1555 61 L1591 95 L1617 134 L1631 175 L1633 218Z"/>
+<path d="M1674 260 L1653 304 L1627 345 L1599 383 L1570 419 L1542 454 L1514 488 L1486 522 L1456 556 L1423 588 L1385 618 L1343 644 L1297 667 L1248 685 L1196 700 L1144 713 L1090 724 L1036 735 L980 745 L922 755 L860 763 L797 767 L732 765 L668 755 L609 737 L556 709 L512 673 L480 630 L458 584 L446 537 L440 491 L437 448 L434 407 L428 370 L419 333 L405 297 L390 260 L375 221 L363 179 L358 137 L362 93 L374 51 L396 10 L425 -28 L460 -63 L500 -95 L543 -125 L589 -154 L637 -180 L688 -204 L742 -225 L799 -241 L858 -251 L919 -253 L980 -247 L1038 -234 L1093 -215 L1143 -192 L1190 -167 L1233 -142 L1275 -118 L1318 -98 L1364 -79 L1413 -61 L1465 -42 L1519 -19 L1570 8 L1615 41 L1651 79 L1676 122 L1688 168 L1686 214Z"/>
+<path d="M1721 260 L1697 306 L1669 350 L1639 391 L1609 430 L1581 468 L1553 505 L1524 542 L1492 578 L1456 613 L1415 644 L1370 672 L1320 696 L1267 715 L1212 732 L1156 747 L1099 761 L1041 775 L980 788 L916 801 L849 810 L779 815 L709 812 L640 799 L577 777 L523 744 L479 703 L447 655 L425 605 L413 554 L407 505 L402 459 L397 417 L387 378 L373 339 L355 300 L336 260 L319 217 L307 172 L303 126 L309 79 L325 34 L350 -9 L383 -50 L422 -87 L464 -122 L510 -155 L559 -186 L610 -215 L665 -241 L723 -263 L785 -280 L849 -289 L915 -290 L980 -282 L1042 -266 L1100 -245 L1154 -220 L1203 -194 L1250 -170 L1297 -147 L1347 -128 L1399 -110 L1456 -92 L1515 -72 L1573 -48 L1628 -17 L1676 20 L1712 63 L1734 110 L1743 160 L1737 211Z"/>
+<path d="M294 620 L294 622 L293 624 L292 626 L290 628 L289 630 L288 632 L287 634 L285 635 L283 637 L281 639 L279 640 L276 641 L274 642 L271 643 L269 644 L266 644 L263 645 L260 645 L257 646 L254 646 L251 646 L247 646 L244 645 L242 644 L239 642 L237 640 L235 638 L234 636 L233 634 L232 632 L232 630 L231 628 L230 626 L229 624 L229 622 L228 620 L227 618 L227 616 L227 614 L228 611 L229 609 L230 607 L232 605 L234 604 L236 602 L238 600 L240 599 L243 598 L245 597 L248 596 L251 595 L254 594 L257 594 L260 595 L263 595 L266 596 L268 597 L271 598 L273 599 L276 600 L278 601 L281 602 L283 603 L286 604 L289 605 L291 607 L293 609 L294 611 L295 613 L295 615 L295 618Z"/>
+<path d="M346 620 L344 625 L342 631 L339 636 L336 641 L333 645 L330 650 L327 655 L323 659 L318 663 L313 667 L307 670 L301 673 L295 675 L288 677 L281 679 L275 681 L267 683 L260 684 L252 686 L244 686 L236 686 L228 685 L221 683 L214 680 L208 675 L203 671 L199 666 L195 660 L193 655 L191 650 L189 645 L187 640 L185 635 L182 630 L180 625 L178 620 L177 615 L177 609 L177 604 L179 598 L182 593 L185 588 L189 583 L194 579 L199 575 L204 571 L210 567 L216 564 L223 561 L230 558 L237 557 L245 556 L252 556 L260 557 L267 558 L274 560 L281 562 L287 565 L294 567 L300 569 L306 571 L313 573 L320 576 L327 579 L333 582 L338 586 L343 591 L346 597 L348 603 L348 608 L348 614Z"/>
+<path d="M397 620 L394 629 L390 637 L386 645 L382 653 L378 661 L373 668 L367 675 L360 682 L353 689 L344 694 L335 700 L325 704 L315 708 L305 712 L294 715 L283 718 L272 721 L260 724 L247 726 L235 727 L221 727 L209 725 L197 721 L186 715 L176 708 L169 701 L163 692 L158 684 L154 675 L150 667 L146 659 L143 652 L139 644 L135 636 L131 628 L128 620 L126 611 L126 602 L127 594 L130 585 L134 577 L140 569 L147 561 L154 554 L162 547 L171 541 L180 535 L190 530 L200 525 L212 521 L224 519 L236 518 L248 518 L260 520 L272 522 L283 525 L293 528 L303 532 L314 535 L324 538 L335 541 L346 544 L358 548 L368 553 L379 559 L387 566 L394 574 L399 583 L401 592 L401 602 L400 611Z"/>
+<path d="M448 620 L443 632 L438 643 L433 654 L427 665 L422 676 L415 686 L407 696 L398 706 L387 714 L375 722 L363 729 L350 735 L336 741 L322 746 L307 751 L292 756 L277 761 L260 765 L243 768 L225 769 L207 768 L189 764 L173 759 L158 751 L146 741 L136 730 L128 718 L121 706 L115 695 L110 684 L104 674 L98 664 L92 653 L86 643 L80 632 L76 620 L74 608 L74 596 L76 583 L81 572 L87 560 L95 549 L104 539 L114 529 L125 520 L137 511 L149 503 L163 496 L178 489 L194 485 L210 482 L227 481 L244 482 L260 484 L276 487 L291 491 L305 495 L320 499 L334 502 L349 506 L365 509 L380 514 L396 519 L412 526 L425 534 L437 544 L445 556 L451 569 L453 582 L453 595 L451 608Z"/>
+<path d="M497 620 L492 635 L486 649 L480 664 L473 677 L466 691 L457 704 L447 717 L435 729 L421 739 L406 749 L390 758 L374 766 L356 773 L339 780 L321 788 L302 794 L281 801 L260 806 L238 810 L215 811 L192 809 L169 804 L149 796 L131 785 L116 772 L104 758 L94 743 L85 729 L77 715 L70 701 L62 689 L53 676 L44 663 L36 649 L29 635 L24 620 L21 605 L21 589 L25 573 L31 558 L40 544 L50 530 L62 517 L75 505 L88 493 L103 481 L119 471 L137 462 L156 454 L176 449 L197 445 L218 445 L239 446 L260 449 L280 453 L299 458 L317 462 L336 466 L355 470 L374 473 L395 477 L416 482 L436 489 L456 498 L473 510 L487 523 L497 538 L503 554 L506 571 L505 588 L502 604Z"/>
+<path d="M546 620 L540 638 L533 656 L526 673 L519 690 L510 706 L499 722 L486 737 L472 752 L455 764 L437 776 L417 787 L398 796 L377 806 L356 815 L334 825 L311 834 L286 842 L260 849 L233 853 L204 854 L177 851 L150 844 L126 833 L105 819 L87 803 L73 785 L61 768 L50 751 L40 734 L29 719 L18 703 L7 688 L-5 673 L-15 656 L-24 638 L-30 620 L-33 601 L-31 582 L-26 563 L-18 545 L-7 528 L5 511 L19 495 L35 480 L51 465 L69 451 L89 439 L110 428 L134 419 L158 413 L184 410 L210 409 L235 411 L260 415 L284 420 L306 425 L329 429 L352 433 L376 436 L400 440 L426 444 L452 450 L478 459 L501 470 L521 484 L537 501 L548 520 L555 541 L557 561 L555 581 L551 601Z"/>
+<path d="M594 620 L588 641 L581 662 L573 682 L564 702 L554 722 L541 740 L526 758 L508 774 L488 789 L467 803 L444 815 L421 827 L398 839 L373 851 L348 862 L320 874 L291 884 L260 892 L227 896 L194 896 L162 892 L131 882 L104 868 L80 851 L60 832 L43 812 L28 792 L15 772 L2 754 L-11 736 L-26 719 L-41 701 L-55 683 L-68 663 L-78 642 L-85 620 L-87 598 L-84 575 L-78 553 L-67 532 L-54 511 L-40 492 L-23 473 L-5 455 L14 438 L35 421 L58 407 L84 394 L112 385 L141 378 L172 375 L202 376 L231 378 L260 383 L287 388 L314 392 L341 396 L369 399 L397 402 L427 405 L459 410 L490 417 L520 427 L547 442 L570 459 L588 480 L599 503 L606 527 L607 551 L605 575 L600 598Z"/>
+<path d="M642 620 L636 644 L628 668 L620 692 L610 714 L598 737 L583 758 L565 778 L544 797 L521 814 L497 829 L471 844 L445 858 L419 872 L391 887 L362 901 L330 915 L296 927 L260 935 L222 940 L184 939 L147 932 L113 920 L82 903 L55 882 L33 860 L14 837 L-3 815 L-19 793 L-35 773 L-53 754 L-71 734 L-89 714 L-107 693 L-122 670 L-134 646 L-140 620 L-142 594 L-138 568 L-129 543 L-117 518 L-102 495 L-85 473 L-66 451 L-46 430 L-24 410 L1 391 L28 375 L58 361 L91 351 L125 345 L160 342 L194 343 L228 347 L260 351 L291 356 L322 360 L353 363 L385 365 L420 366 L455 369 L492 374 L529 383 L563 395 L594 413 L619 434 L638 459 L650 485 L656 513 L656 541 L654 569 L649 595Z"/>
+<path d="M691 620 L684 647 L677 674 L668 701 L657 727 L643 752 L625 776 L604 799 L580 819 L554 838 L527 855 L498 872 L470 889 L440 906 L409 924 L376 941 L340 957 L301 970 L260 979 L217 983 L174 980 L133 971 L95 956 L61 936 L32 912 L8 887 L-14 862 L-34 837 L-53 815 L-73 793 L-95 772 L-118 750 L-140 728 L-161 703 L-178 677 L-190 649 L-196 620 L-197 590 L-191 561 L-181 533 L-166 505 L-149 479 L-130 453 L-110 428 L-87 404 L-62 382 L-33 361 L-2 343 L33 328 L70 318 L109 312 L148 311 L187 312 L224 316 L260 320 L295 324 L330 327 L365 328 L403 329 L443 330 L484 332 L527 338 L568 348 L607 363 L640 384 L667 409 L687 437 L699 468 L704 500 L705 532 L702 562 L697 592Z"/>
+
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow">Field notes from the trail</p>
+      <h1>Tyler<br>Lahti, <em>outside.</em></h1>
+      <ul class="roles" aria-label="What I do">
+        <li>Trail runner</li>
+        <li>Ultrarunner</li>
+        <li>Drone photographer</li>
+        <li>Peak bagger</li>
+      </ul>
+      <p class="lede">Chasing long miles, high summits, and the view from above. Here's where to find the routes, the results, and the photos.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#adventures">See the adventures
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/tylerlahti/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">01 — About</span>
+          <div>
+            <h2>Accountant by trade, runner by habit</h2>
+          </div>
+        </div>
+        <div class="section-body about">
+          <div class="about-text">
+            <p>I grew up in Mobile, Alabama, and these days I live just outside Atlanta. During the week I'm an accountant, and most of my free time goes to trails, mountaintops, and a drone in the sky.</p>
+            <p>I'm happily married, we have a dog who keeps us moving, and we recently welcomed our first child. Since then I've dialed back the miles a bit and started lifting regularly. Turns out carrying a growing baby is its own endurance sport.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Home</dt><dd>Just outside Atlanta, GA</dd></div>
+            <div><dt>From</dt><dd>Mobile, AL</dd></div>
+            <div><dt>Day job</dt><dd>Accountant</dd></div>
+            <div><dt>Crew</dt><dd>Spouse, dog &amp; our first kid</dd></div>
+            <div><dt>Lately</dt><dd>Fewer miles, more lifting<br><span class="fact-note">(baby-carrying strength)</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adventures -->
+    <section class="block" id="adventures">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">02 — Adventures</span>
+          <div>
+            <h2>Routes, races &amp; summits</h2>
+            <p>The record of where the legs have gone.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <a class="feature" href="https://fastestknowntime.com/fkt/tyler-lahti-bartram-trail-nc-ga-2020-11-07" target="_blank" rel="noopener noreferrer">
+            <div class="feature-text">
+              <div>
+                <span class="tag">Fastest Known Time · Nov 2020</span>
+                <h3>Bartram Trail, Georgia section</h3>
+                <p>The FKT on the Georgia stretch of the Bartram Trail through the southern Appalachians.</p>
+              </div>
+              <span class="more">View on FastestKnownTime
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+            <div class="feature-art">
+              <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the GPS track from the Georgia section of the Bartram Trail, running southeast">
+                <path class="route-glow" d="M232.6 30.0 L232.4 32.9 L232.2 35.2 L232.5 37.6 L231.8 40.3 L230.1 42.3 L228.3 44.0 L227.4 46.0 L228.4 48.1 L230.1 50.1 L227.7 51.1 L226.7 53.3 L223.6 52.6 L221.4 54.3 L218.8 55.6 L216.2 56.1 L214.1 57.8 L212.0 58.0 L209.4 57.4 L207.7 58.5 L206.1 60.1 L204.0 60.9 L201.1 60.4 L199.8 61.3 L200.5 63.9 L199.2 65.6 L200.5 67.7 L201.8 69.8 L201.6 71.4 L201.1 73.7 L201.4 76.2 L202.3 77.9 L200.5 78.4 L199.0 79.2 L197.2 78.6 L194.8 78.8 L193.3 80.1 L191.6 81.7 L189.9 82.6 L188.4 83.7 L186.2 84.0 L185.9 85.2 L188.3 85.7 L190.3 86.4 L191.5 86.8 L190.8 86.7 L188.2 87.3 L186.7 89.0 L186.8 91.4 L186.5 93.4 L186.1 95.7 L183.9 96.3 L185.0 98.4 L186.1 100.1 L186.4 100.6 L186.8 102.1 L187.6 103.6 L189.0 102.3 L188.7 103.7 L189.7 103.5 L189.3 105.5 L190.5 104.8 L192.2 104.2 L191.9 105.8 L191.6 107.8 L191.7 110.1 L191.7 113.0 L191.7 115.2 L191.7 116.4 L191.6 116.4 L191.8 116.3 L192.2 116.2 L192.2 116.2 L192.0 116.2 L191.7 116.5 L190.7 117.1 L188.1 119.9 L185.3 122.0 L184.5 119.8 L183.2 120.7 L182.4 119.0 L181.7 118.0 L180.1 118.7 L179.7 120.6 L179.8 121.2 L179.8 121.1 L179.8 121.1 L180.0 121.8 L179.9 124.7 L178.7 127.9 L176.6 131.0 L174.8 134.4 L171.5 135.2 L170.9 138.5 L172.0 141.3 L169.2 141.4 L168.6 142.8 L168.0 145.7 L168.2 148.9 L167.1 151.7 L166.3 154.1 L165.5 154.2 L165.7 152.0 L164.8 152.4 L163.6 152.7 L162.8 154.5 L162.0 156.4 L162.2 157.1 L162.6 158.3 L163.5 160.3 L164.7 161.0 L162.6 162.1 L159.4 161.5 L156.4 162.1 L155.1 164.4 L155.7 167.7 L155.5 169.9 L154.4 169.1 L153.8 170.4 L152.8 172.2 L150.2 173.8 L147.4 173.6 L144.2 172.4 L141.4 172.6 L139.5 174.7 L138.3 177.4 L136.4 177.6 L135.1 175.3 L132.3 174.2 L130.5 176.6 L129.5 179.6 L129.0 182.7 L128.2 185.7 L127.4 188.5 L125.7 190.3 L123.0 189.5 L121.1 187.0 L119.0 187.9 L116.4 186.4 L115.5 189.2 L115.3 191.2 L112.5 189.7 L111.4 191.7 L110.2 191.9 L108.1 192.0 L106.2 194.1 L105.2 195.8 L104.0 197.2 L102.7 199.0 L102.1 201.0 L100.9 203.0 L101.0 204.1 L102.2 206.1 L100.6 208.6 L100.2 211.2 L100.0 213.9 L99.3 217.2 L97.1 218.7 L97.4 221.5 L98.1 224.4 L99.3 227.4 L97.7 229.5 L99.8 230.6 L100.4 233.1 L99.8 234.8 L100.8 237.9 L99.4 240.8 L96.6 241.6 L94.1 241.9 L91.8 243.3 L89.9 245.1 L89.9 246.8 L88.9 250.1 L87.4 251.0 L85.5 251.3 L83.9 251.4 L81.5 251.0 L79.0 252.9 L77.4 255.8 L76.3 256.4 L75.1 256.8 L74.3 258.9 L73.2 258.6 L71.5 261.4 L70.6 264.5 L68.3 266.0 L67.7 269.1 L66.4 271.0 L64.6 271.9 L61.8 272.2 L59.4 271.6 L56.5 271.3 L53.8 271.0 L51.4 270.0 L48.7 271.3 L45.9 272.9 L43.2 272.9 L44.0 275.9 L42.4 279.0 L39.7 279.9 L40.4 282.5 L40.8 285.4 L41.5 287.9 L40.9 290.4 L39.3 292.0 L39.0 294.8 L38.4 296.0 L40.0 296.6 L42.6 298.0 L44.5 299.6 L45.4 301.7 L46.0 302.1 L47.1 302.6 L48.6 302.0 L50.2 302.0 L53.2 301.8 L55.4 302.4 L58.1 302.2 L60.4 301.5 L63.5 301.6 L66.0 303.7 L67.0 304.9 L68.2 307.1 L68.2 307.4 L68.3 307.5 L68.5 307.4 L68.6 307.2 L68.5 307.3 L68.7 307.3 L68.4 307.2 L68.7 307.4 L70.6 306.9 L72.6 309.4 L74.5 309.1 L77.4 310.3 L80.6 310.5 L81.8 313.5 L82.2 314.3 L83.3 314.1 L82.5 313.4 L84.4 314.3 L86.5 316.6 L88.8 317.6 L92.1 316.8 L93.1 319.1 L93.3 320.1 L94.5 319.9 L95.3 320.8 L96.9 322.5 L97.3 323.8 L99.0 325.7 L98.2 327.9 L99.3 330.3 L100.6 331.3 L98.7 332.8 L95.8 331.5 L94.2 331.2 L92.9 332.4 L90.8 332.8 L90.6 334.5 L89.7 335.3 L87.3 335.4 L85.4 336.1 L83.3 335.9 L80.9 337.1 L78.1 336.9 L76.2 336.7 L76.8 337.5 L77.2 339.1 L77.2 339.3 L77.2 339.3 L77.3 339.2 L77.3 339.2 L77.4 339.1 L77.4 339.1 L77.4 339.0 L77.4 339.1 L77.4 339.2 L77.4 339.1 L77.7 338.7 L76.8 337.3 L75.7 336.5 L75.9 337.2 L77.2 339.3 L78.1 340.7 L77.7 341.6 L75.5 343.0 L74.2 344.1 L75.5 344.4 L76.8 344.8 L77.6 344.3 L79.3 344.5 L80.8 344.9 L82.2 345.8 L82.4 346.0 L82.4 345.9 L83.3 348.1 L84.6 349.1 L85.1 350.8 L85.5 352.2 L87.3 352.2 L87.9 353.7 L88.4 355.8 L91.0 355.3 L93.2 354.0 L94.8 353.9 L96.2 353.6 L98.3 352.5 L100.5 351.5 L102.5 350.1 L103.5 352.4 L104.1 355.0 L105.6 356.4 L107.3 356.2 L107.8 356.9 L108.8 355.8 L110.0 356.1 L112.0 355.3 L112.4 356.9 L113.8 358.8 L113.9 360.9 L114.3 363.6 L115.0 363.5 L116.0 363.0 L117.1 363.8 L118.5 364.3 L120.0 364.7 L121.7 363.9 L121.1 365.2 L120.9 367.3 L122.0 369.6 L122.6 371.9 L123.6 373.8 L123.4 375.9 L122.5 377.9 L122.9 379.9 L122.6 382.6 L124.3 383.9 L124.4 383.9 L126.0 384.2 L127.3 383.2 L128.3 381.2 L130.2 380.0 L131.5 381.3 L132.7 382.4 L133.8 383.8 L133.9 385.1 L133.5 386.4 L134.4 387.6 L135.4 388.2 L136.6 388.2 L138.0 388.1 L139.3 388.8 L139.7 389.9 L140.7 389.2 L141.4 388.3 L142.1 387.4 L142.9 385.9 L143.6 384.6 L144.8 383.1 L146.0 384.6 L148.0 386.0 L149.3 384.1 L150.5 382.5 L152.7 380.8 L153.7 379.7 L155.3 378.4 L156.1 377.8 L157.7 377.3 L159.7 377.1 L161.3 376.1 L162.5 375.4 L163.1 374.0 L164.5 372.8 L166.9 372.5 L169.6 371.8 L172.4 372.2 L175.3 372.8 L177.7 372.4 L180.3 373.1 L183.2 373.3 L185.6 373.3 L188.6 373.0 L190.7 374.7 L193.2 374.7 L195.4 373.2 L195.2 371.4 L196.7 370.3 L198.2 368.5 L200.4 368.7 L202.5 368.3 L203.5 368.3 L203.5 367.0 L204.4 366.8 L205.8 366.8 L208.2 366.5 L210.6 365.5 L211.7 364.7 L212.8 363.5 L214.6 361.4 L215.7 361.9 L217.1 363.9 L218.9 364.7 L221.1 366.3 L222.7 367.5 L224.5 369.2 L227.1 370.7 L229.0 371.9 L230.5 373.7 L231.2 374.8 L232.1 376.0 L234.4 375.2 L237.2 374.8 L239.9 374.5 L241.9 373.3 L244.2 372.8 L246.4 373.4 L247.4 374.9 L248.3 376.6 L249.1 376.4 L251.2 376.8 L252.6 378.3 L255.2 377.2 L258.1 376.1 L258.6 377.0 L257.0 379.0 L257.5 381.3 L258.0 382.6 L259.6 383.2 L261.9 381.8 L264.4 382.5 L266.8 382.8 L269.5 382.9 L271.8 383.3 L274.3 383.7 L276.2 384.6 L277.7 386.5 L278.9 388.0 L280.1 390.0 L281.1 389.0 L282.2 387.8 L282.9 386.7 L284.5 386.4 L285.9 385.4 L287.3 384.4 L288.9 383.9 L290.3 383.5 L292.5 384.3 L295.3 384.2 L297.3 385.3 L298.1 383.6 L299.2 382.5 L301.8 381.5 L304.1 380.3 L306.5 378.9 L308.4 378.5 L309.5 378.3 L309.5 378.2 L309.3 378.1 L309.3 378.1 L309.1 378.2 L309.1 378.2 L309.6 377.6 L309.7 377.6 L309.7 377.6 L309.8 377.6 L309.7 377.3 L309.8 377.1 L309.9 377.0 L309.5 377.3 L309.4 377.3 L310.5 374.9 L310.6 372.2 L309.9 369.9 L309.6 368.9 L311.4 369.0 L313.1 370.3 L314.8 369.3 L316.3 368.9 L318.2 367.6 L319.1 364.8 L319.9 363.4 L319.6 360.3 L318.1 358.2 L317.2 356.9 L316.9 354.8 L318.5 352.9 L320.0 351.8 L322.7 350.9 L325.0 349.9 L327.3 349.4 L329.2 349.0 L329.7 347.8 L330.2 345.5 L331.5 344.9 L332.9 344.3 L334.8 342.5 L335.1 340.1 L336.7 337.9 L337.3 336.5 L339.9 336.4 L342.4 335.5 L343.1 332.9 L341.9 330.2 L342.2 327.3 L343.5 327.0 L345.5 328.5 L347.3 330.7 L349.6 333.0 L350.1 333.0 L351.2 334.1 L352.5 334.9 L354.8 333.3 L356.2 331.6 L357.1 330.8 L358.1 328.3 L359.2 326.4 L360.8 325.9 L361.9 326.4 L363.5 326.4 L363.7 325.5 L364.0 324.9 L365.6 325.8 L367.0 326.2 L368.8 325.2 L369.4 323.6 L370.4 322.7 L370.8 321.5 L371.6 320.2 L372.6 319.3 L374.2 318.6 L375.1 316.9 L376.4 314.5 L376.3 313.7 L377.5 314.3 L378.7 314.9 L380.0 317.0 L380.0 320.0 L382.2 319.0 L383.3 316.2 L384.3 316.5 L385.5 317.9 L387.5 316.4 L389.3 314.4 L390.3 313.0 L391.2 314.4 L393.8 315.4 L396.8 314.7 L397.5 313.2 L396.5 311.8 L397.3 310.9 L398.7 308.9 L398.3 306.3 L398.4 306.4 L400.3 306.5 L401.2 305.2 L401.6 302.9 L400.9 301.7 L402.3 301.4 L404.0 299.7 L404.9 298.9 L405.4 299.2 L406.7 298.4 L408.3 298.1 L410.5 295.9 L413.4 295.5 L415.7 295.0 L414.4 292.7 L416.1 291.3 L416.5 289.9 L417.7 291.0 L419.9 291.0 L420.7 288.8 L423.2 290.3 L425.9 290.4 L428.7 290.5 L428.2 287.8 L429.7 287.6 L430.2 289.6 L431.1 290.7 L432.8 291.2 L432.4 294.1 L434.5 295.8 L438.1 294.5 L440.5 292.7 L442.8 290.8 L445.2 288.6 L445.9 285.5 L445.8 283.1 L448.2 282.3 L451.0 281.5 L453.7 280.0 L455.2 277.3 L455.5 274.2 L455.0 271.3 L455.7 268.4 L456.8 266.0 L457.2 263.8 L459.0 262.0 L461.6 261.1 L464.3 260.9 L467.6 261.5 L470.5 260.0 L472.0 257.6 L473.6 254.9 L474.3 252.4 L474.4 249.3 L475.9 247.1 L476.2 244.5 L478.9 245.7 L480.9 243.4 L481.9 240.7 L482.5 239.4"/>
+                <path class="route-line" d="M232.6 30.0 L232.4 32.9 L232.2 35.2 L232.5 37.6 L231.8 40.3 L230.1 42.3 L228.3 44.0 L227.4 46.0 L228.4 48.1 L230.1 50.1 L227.7 51.1 L226.7 53.3 L223.6 52.6 L221.4 54.3 L218.8 55.6 L216.2 56.1 L214.1 57.8 L212.0 58.0 L209.4 57.4 L207.7 58.5 L206.1 60.1 L204.0 60.9 L201.1 60.4 L199.8 61.3 L200.5 63.9 L199.2 65.6 L200.5 67.7 L201.8 69.8 L201.6 71.4 L201.1 73.7 L201.4 76.2 L202.3 77.9 L200.5 78.4 L199.0 79.2 L197.2 78.6 L194.8 78.8 L193.3 80.1 L191.6 81.7 L189.9 82.6 L188.4 83.7 L186.2 84.0 L185.9 85.2 L188.3 85.7 L190.3 86.4 L191.5 86.8 L190.8 86.7 L188.2 87.3 L186.7 89.0 L186.8 91.4 L186.5 93.4 L186.1 95.7 L183.9 96.3 L185.0 98.4 L186.1 100.1 L186.4 100.6 L186.8 102.1 L187.6 103.6 L189.0 102.3 L188.7 103.7 L189.7 103.5 L189.3 105.5 L190.5 104.8 L192.2 104.2 L191.9 105.8 L191.6 107.8 L191.7 110.1 L191.7 113.0 L191.7 115.2 L191.7 116.4 L191.6 116.4 L191.8 116.3 L192.2 116.2 L192.2 116.2 L192.0 116.2 L191.7 116.5 L190.7 117.1 L188.1 119.9 L185.3 122.0 L184.5 119.8 L183.2 120.7 L182.4 119.0 L181.7 118.0 L180.1 118.7 L179.7 120.6 L179.8 121.2 L179.8 121.1 L179.8 121.1 L180.0 121.8 L179.9 124.7 L178.7 127.9 L176.6 131.0 L174.8 134.4 L171.5 135.2 L170.9 138.5 L172.0 141.3 L169.2 141.4 L168.6 142.8 L168.0 145.7 L168.2 148.9 L167.1 151.7 L166.3 154.1 L165.5 154.2 L165.7 152.0 L164.8 152.4 L163.6 152.7 L162.8 154.5 L162.0 156.4 L162.2 157.1 L162.6 158.3 L163.5 160.3 L164.7 161.0 L162.6 162.1 L159.4 161.5 L156.4 162.1 L155.1 164.4 L155.7 167.7 L155.5 169.9 L154.4 169.1 L153.8 170.4 L152.8 172.2 L150.2 173.8 L147.4 173.6 L144.2 172.4 L141.4 172.6 L139.5 174.7 L138.3 177.4 L136.4 177.6 L135.1 175.3 L132.3 174.2 L130.5 176.6 L129.5 179.6 L129.0 182.7 L128.2 185.7 L127.4 188.5 L125.7 190.3 L123.0 189.5 L121.1 187.0 L119.0 187.9 L116.4 186.4 L115.5 189.2 L115.3 191.2 L112.5 189.7 L111.4 191.7 L110.2 191.9 L108.1 192.0 L106.2 194.1 L105.2 195.8 L104.0 197.2 L102.7 199.0 L102.1 201.0 L100.9 203.0 L101.0 204.1 L102.2 206.1 L100.6 208.6 L100.2 211.2 L100.0 213.9 L99.3 217.2 L97.1 218.7 L97.4 221.5 L98.1 224.4 L99.3 227.4 L97.7 229.5 L99.8 230.6 L100.4 233.1 L99.8 234.8 L100.8 237.9 L99.4 240.8 L96.6 241.6 L94.1 241.9 L91.8 243.3 L89.9 245.1 L89.9 246.8 L88.9 250.1 L87.4 251.0 L85.5 251.3 L83.9 251.4 L81.5 251.0 L79.0 252.9 L77.4 255.8 L76.3 256.4 L75.1 256.8 L74.3 258.9 L73.2 258.6 L71.5 261.4 L70.6 264.5 L68.3 266.0 L67.7 269.1 L66.4 271.0 L64.6 271.9 L61.8 272.2 L59.4 271.6 L56.5 271.3 L53.8 271.0 L51.4 270.0 L48.7 271.3 L45.9 272.9 L43.2 272.9 L44.0 275.9 L42.4 279.0 L39.7 279.9 L40.4 282.5 L40.8 285.4 L41.5 287.9 L40.9 290.4 L39.3 292.0 L39.0 294.8 L38.4 296.0 L40.0 296.6 L42.6 298.0 L44.5 299.6 L45.4 301.7 L46.0 302.1 L47.1 302.6 L48.6 302.0 L50.2 302.0 L53.2 301.8 L55.4 302.4 L58.1 302.2 L60.4 301.5 L63.5 301.6 L66.0 303.7 L67.0 304.9 L68.2 307.1 L68.2 307.4 L68.3 307.5 L68.5 307.4 L68.6 307.2 L68.5 307.3 L68.7 307.3 L68.4 307.2 L68.7 307.4 L70.6 306.9 L72.6 309.4 L74.5 309.1 L77.4 310.3 L80.6 310.5 L81.8 313.5 L82.2 314.3 L83.3 314.1 L82.5 313.4 L84.4 314.3 L86.5 316.6 L88.8 317.6 L92.1 316.8 L93.1 319.1 L93.3 320.1 L94.5 319.9 L95.3 320.8 L96.9 322.5 L97.3 323.8 L99.0 325.7 L98.2 327.9 L99.3 330.3 L100.6 331.3 L98.7 332.8 L95.8 331.5 L94.2 331.2 L92.9 332.4 L90.8 332.8 L90.6 334.5 L89.7 335.3 L87.3 335.4 L85.4 336.1 L83.3 335.9 L80.9 337.1 L78.1 336.9 L76.2 336.7 L76.8 337.5 L77.2 339.1 L77.2 339.3 L77.2 339.3 L77.3 339.2 L77.3 339.2 L77.4 339.1 L77.4 339.1 L77.4 339.0 L77.4 339.1 L77.4 339.2 L77.4 339.1 L77.7 338.7 L76.8 337.3 L75.7 336.5 L75.9 337.2 L77.2 339.3 L78.1 340.7 L77.7 341.6 L75.5 343.0 L74.2 344.1 L75.5 344.4 L76.8 344.8 L77.6 344.3 L79.3 344.5 L80.8 344.9 L82.2 345.8 L82.4 346.0 L82.4 345.9 L83.3 348.1 L84.6 349.1 L85.1 350.8 L85.5 352.2 L87.3 352.2 L87.9 353.7 L88.4 355.8 L91.0 355.3 L93.2 354.0 L94.8 353.9 L96.2 353.6 L98.3 352.5 L100.5 351.5 L102.5 350.1 L103.5 352.4 L104.1 355.0 L105.6 356.4 L107.3 356.2 L107.8 356.9 L108.8 355.8 L110.0 356.1 L112.0 355.3 L112.4 356.9 L113.8 358.8 L113.9 360.9 L114.3 363.6 L115.0 363.5 L116.0 363.0 L117.1 363.8 L118.5 364.3 L120.0 364.7 L121.7 363.9 L121.1 365.2 L120.9 367.3 L122.0 369.6 L122.6 371.9 L123.6 373.8 L123.4 375.9 L122.5 377.9 L122.9 379.9 L122.6 382.6 L124.3 383.9 L124.4 383.9 L126.0 384.2 L127.3 383.2 L128.3 381.2 L130.2 380.0 L131.5 381.3 L132.7 382.4 L133.8 383.8 L133.9 385.1 L133.5 386.4 L134.4 387.6 L135.4 388.2 L136.6 388.2 L138.0 388.1 L139.3 388.8 L139.7 389.9 L140.7 389.2 L141.4 388.3 L142.1 387.4 L142.9 385.9 L143.6 384.6 L144.8 383.1 L146.0 384.6 L148.0 386.0 L149.3 384.1 L150.5 382.5 L152.7 380.8 L153.7 379.7 L155.3 378.4 L156.1 377.8 L157.7 377.3 L159.7 377.1 L161.3 376.1 L162.5 375.4 L163.1 374.0 L164.5 372.8 L166.9 372.5 L169.6 371.8 L172.4 372.2 L175.3 372.8 L177.7 372.4 L180.3 373.1 L183.2 373.3 L185.6 373.3 L188.6 373.0 L190.7 374.7 L193.2 374.7 L195.4 373.2 L195.2 371.4 L196.7 370.3 L198.2 368.5 L200.4 368.7 L202.5 368.3 L203.5 368.3 L203.5 367.0 L204.4 366.8 L205.8 366.8 L208.2 366.5 L210.6 365.5 L211.7 364.7 L212.8 363.5 L214.6 361.4 L215.7 361.9 L217.1 363.9 L218.9 364.7 L221.1 366.3 L222.7 367.5 L224.5 369.2 L227.1 370.7 L229.0 371.9 L230.5 373.7 L231.2 374.8 L232.1 376.0 L234.4 375.2 L237.2 374.8 L239.9 374.5 L241.9 373.3 L244.2 372.8 L246.4 373.4 L247.4 374.9 L248.3 376.6 L249.1 376.4 L251.2 376.8 L252.6 378.3 L255.2 377.2 L258.1 376.1 L258.6 377.0 L257.0 379.0 L257.5 381.3 L258.0 382.6 L259.6 383.2 L261.9 381.8 L264.4 382.5 L266.8 382.8 L269.5 382.9 L271.8 383.3 L274.3 383.7 L276.2 384.6 L277.7 386.5 L278.9 388.0 L280.1 390.0 L281.1 389.0 L282.2 387.8 L282.9 386.7 L284.5 386.4 L285.9 385.4 L287.3 384.4 L288.9 383.9 L290.3 383.5 L292.5 384.3 L295.3 384.2 L297.3 385.3 L298.1 383.6 L299.2 382.5 L301.8 381.5 L304.1 380.3 L306.5 378.9 L308.4 378.5 L309.5 378.3 L309.5 378.2 L309.3 378.1 L309.3 378.1 L309.1 378.2 L309.1 378.2 L309.6 377.6 L309.7 377.6 L309.7 377.6 L309.8 377.6 L309.7 377.3 L309.8 377.1 L309.9 377.0 L309.5 377.3 L309.4 377.3 L310.5 374.9 L310.6 372.2 L309.9 369.9 L309.6 368.9 L311.4 369.0 L313.1 370.3 L314.8 369.3 L316.3 368.9 L318.2 367.6 L319.1 364.8 L319.9 363.4 L319.6 360.3 L318.1 358.2 L317.2 356.9 L316.9 354.8 L318.5 352.9 L320.0 351.8 L322.7 350.9 L325.0 349.9 L327.3 349.4 L329.2 349.0 L329.7 347.8 L330.2 345.5 L331.5 344.9 L332.9 344.3 L334.8 342.5 L335.1 340.1 L336.7 337.9 L337.3 336.5 L339.9 336.4 L342.4 335.5 L343.1 332.9 L341.9 330.2 L342.2 327.3 L343.5 327.0 L345.5 328.5 L347.3 330.7 L349.6 333.0 L350.1 333.0 L351.2 334.1 L352.5 334.9 L354.8 333.3 L356.2 331.6 L357.1 330.8 L358.1 328.3 L359.2 326.4 L360.8 325.9 L361.9 326.4 L363.5 326.4 L363.7 325.5 L364.0 324.9 L365.6 325.8 L367.0 326.2 L368.8 325.2 L369.4 323.6 L370.4 322.7 L370.8 321.5 L371.6 320.2 L372.6 319.3 L374.2 318.6 L375.1 316.9 L376.4 314.5 L376.3 313.7 L377.5 314.3 L378.7 314.9 L380.0 317.0 L380.0 320.0 L382.2 319.0 L383.3 316.2 L384.3 316.5 L385.5 317.9 L387.5 316.4 L389.3 314.4 L390.3 313.0 L391.2 314.4 L393.8 315.4 L396.8 314.7 L397.5 313.2 L396.5 311.8 L397.3 310.9 L398.7 308.9 L398.3 306.3 L398.4 306.4 L400.3 306.5 L401.2 305.2 L401.6 302.9 L400.9 301.7 L402.3 301.4 L404.0 299.7 L404.9 298.9 L405.4 299.2 L406.7 298.4 L408.3 298.1 L410.5 295.9 L413.4 295.5 L415.7 295.0 L414.4 292.7 L416.1 291.3 L416.5 289.9 L417.7 291.0 L419.9 291.0 L420.7 288.8 L423.2 290.3 L425.9 290.4 L428.7 290.5 L428.2 287.8 L429.7 287.6 L430.2 289.6 L431.1 290.7 L432.8 291.2 L432.4 294.1 L434.5 295.8 L438.1 294.5 L440.5 292.7 L442.8 290.8 L445.2 288.6 L445.9 285.5 L445.8 283.1 L448.2 282.3 L451.0 281.5 L453.7 280.0 L455.2 277.3 L455.5 274.2 L455.0 271.3 L455.7 268.4 L456.8 266.0 L457.2 263.8 L459.0 262.0 L461.6 261.1 L464.3 260.9 L467.6 261.5 L470.5 260.0 L472.0 257.6 L473.6 254.9 L474.3 252.4 L474.4 249.3 L475.9 247.1 L476.2 244.5 L478.9 245.7 L480.9 243.4 L481.9 240.7 L482.5 239.4"/>
+                <circle class="route-start" cx="232.6" cy="30.0" r="7"/>
+                <circle class="route-end" cx="482.5" cy="239.4" r="7"/>
+                <text class="route-label" x="246.6" y="35.0">Start</text>
+                <text class="route-label" x="468.5" y="244.4" text-anchor="end">Finish</text>
+                <circle class="route-dot" id="route-dot" r="7" cx="-20" cy="-20"/>
+              </svg>
+            </div>
+          </a>
+          <div class="route-panel">
+            <dl class="stats">
+              <div><dt>Distance</dt><dd>36.0<span> mi</span></dd></div>
+              <div><dt>Time</dt><dd>7:59</dd></div>
+              <div><dt>Climb</dt><dd>5,873<span> ft</span></dd></div>
+              <div><dt>Descent</dt><dd>8,806<span> ft</span></dd></div>
+              <div><dt>High point</dt><dd>4,669<span> ft</span></dd></div>
+            </dl>
+            <figure class="profile">
+              <figcaption><span>Elevation profile</span><span class="readout" id="readout" aria-live="polite">Hover the chart to follow the route</span></figcaption>
+              <svg id="profile" viewBox="0 0 1000 300" role="img" aria-label="Elevation profile: starts at 3,384 ft, peaks at 4,669 ft around mile 4, and finishes at 1,272 ft after 36.0 miles.">
+                <g class="grid"><line x1="48" x2="988" y1="270.0" y2="270.0"/><line x1="48" x2="988" y1="206.0" y2="206.0"/><text x="40" y="210.0" text-anchor="end">2,000</text><line x1="48" x2="988" y1="142.0" y2="142.0"/><text x="40" y="146.0" text-anchor="end">3,000</text><line x1="48" x2="988" y1="78.0" y2="78.0"/><text x="40" y="82.0" text-anchor="end">4,000</text><line x1="48" x2="988" y1="14.0" y2="14.0"/><text x="40" y="18.0" text-anchor="end">5,000</text></g>
+                <g class="xaxis"><text x="48.0" y="292" text-anchor="middle">0 mi</text><text x="178.4" y="292" text-anchor="middle">5</text><text x="308.7" y="292" text-anchor="middle">10</text><text x="439.1" y="292" text-anchor="middle">15</text><text x="569.5" y="292" text-anchor="middle">20</text><text x="699.9" y="292" text-anchor="middle">25</text><text x="830.2" y="292" text-anchor="middle">30</text><text x="960.6" y="292" text-anchor="middle">35</text></g>
+                <path class="area" d="M48.0 117.4 L50.6 120.7 L53.2 121.8 L55.8 120.0 L58.4 122.2 L61.0 122.7 L63.6 121.6 L66.3 119.2 L68.9 119.2 L71.5 119.7 L74.1 119.5 L76.7 121.3 L79.3 124.8 L81.9 122.5 L84.5 119.5 L87.1 118.0 L89.7 121.4 L92.3 122.2 L94.9 119.3 L97.5 117.4 L100.1 115.3 L102.8 114.2 L105.4 111.7 L108.0 106.3 L110.6 104.0 L113.2 99.6 L115.8 95.8 L118.4 92.3 L121.0 90.7 L123.6 86.5 L126.2 83.1 L128.8 79.0 L131.4 75.8 L134.0 72.2 L136.7 68.4 L139.3 64.3 L141.9 59.5 L144.5 55.0 L147.1 50.8 L149.7 46.3 L152.3 42.0 L154.9 39.6 L157.5 35.2 L160.1 36.1 L162.7 38.8 L165.3 43.8 L167.9 47.9 L170.6 52.1 L173.2 56.1 L175.8 60.5 L178.4 63.4 L181.0 67.1 L183.6 71.2 L186.2 73.8 L188.8 76.0 L191.4 78.6 L194.0 81.3 L196.6 85.5 L199.2 89.5 L201.8 93.2 L204.4 93.9 L207.1 91.0 L209.7 88.2 L212.3 83.6 L214.9 79.0 L217.5 77.1 L220.1 81.1 L222.7 89.3 L225.3 91.2 L227.9 93.9 L230.5 97.3 L233.1 101.2 L235.7 107.6 L238.3 112.0 L241.0 114.0 L243.6 117.3 L246.2 119.2 L248.8 119.0 L251.4 116.7 L254.0 115.8 L256.6 114.5 L259.2 113.6 L261.8 113.3 L264.4 113.6 L267.0 117.5 L269.6 119.1 L272.2 119.3 L274.9 118.7 L277.5 120.8 L280.1 124.5 L282.7 126.6 L285.3 126.9 L287.9 123.1 L290.5 120.0 L293.1 116.5 L295.7 113.5 L298.3 112.2 L300.9 109.6 L303.5 108.1 L306.1 110.3 L308.7 113.3 L311.4 116.9 L314.0 120.4 L316.6 125.0 L319.2 128.7 L321.8 126.4 L324.4 123.2 L327.0 125.4 L329.6 126.1 L332.2 124.8 L334.8 123.2 L337.4 120.7 L340.0 118.3 L342.6 114.9 L345.3 113.3 L347.9 116.7 L350.5 122.0 L353.1 127.3 L355.7 131.8 L358.3 136.0 L360.9 141.1 L363.5 146.4 L366.1 149.1 L368.7 151.0 L371.3 148.1 L373.9 147.5 L376.5 146.5 L379.2 145.9 L381.8 145.1 L384.4 146.8 L387.0 150.3 L389.6 150.1 L392.2 149.5 L394.8 150.8 L397.4 153.3 L400.0 156.8 L402.6 161.5 L405.2 162.0 L407.8 167.2 L410.4 172.5 L413.0 172.1 L415.7 169.1 L418.3 163.7 L420.9 165.7 L423.5 169.2 L426.1 173.0 L428.7 174.6 L431.3 178.9 L433.9 183.5 L436.5 187.1 L439.1 188.8 L441.7 191.1 L444.3 194.4 L446.9 196.6 L449.6 200.0 L452.2 202.0 L454.8 205.6 L457.4 206.5 L460.0 208.5 L462.6 209.5 L465.2 210.9 L467.8 209.6 L470.4 209.1 L473.0 210.7 L475.6 210.1 L478.2 210.1 L480.8 210.0 L483.5 211.2 L486.1 212.1 L488.7 209.3 L491.3 205.9 L493.9 202.2 L496.5 199.3 L499.1 200.0 L501.7 203.7 L504.3 209.2 L506.9 204.5 L509.5 208.5 L512.1 211.3 L514.7 209.0 L517.3 205.0 L520.0 201.6 L522.6 197.7 L525.2 195.8 L527.8 192.0 L530.4 189.2 L533.0 188.4 L535.6 185.8 L538.2 184.0 L540.8 184.7 L543.4 191.3 L546.0 196.6 L548.6 198.4 L551.2 194.8 L553.9 191.5 L556.5 189.4 L559.1 188.8 L561.7 187.6 L564.3 184.9 L566.9 182.0 L569.5 179.8 L572.1 181.6 L574.7 183.0 L577.3 181.8 L579.9 180.3 L582.5 179.5 L585.1 182.9 L587.8 185.9 L590.4 189.4 L593.0 186.4 L595.6 182.4 L598.2 179.9 L600.8 175.7 L603.4 175.9 L606.0 174.1 L608.6 174.2 L611.2 179.4 L613.8 178.6 L616.4 177.8 L619.0 174.9 L621.6 174.3 L624.3 171.8 L626.9 175.7 L629.5 178.9 L632.1 186.3 L634.7 189.5 L637.3 188.1 L639.9 190.0 L642.5 193.8 L645.1 197.4 L647.7 199.5 L650.3 205.2 L652.9 210.4 L655.5 213.3 L658.2 212.5 L660.8 210.1 L663.4 208.8 L666.0 205.9 L668.6 204.7 L671.2 207.4 L673.8 207.7 L676.4 208.1 L679.0 210.2 L681.6 207.9 L684.2 206.4 L686.8 210.2 L689.4 212.0 L692.0 214.7 L694.7 216.4 L697.3 219.3 L699.9 217.8 L702.5 217.6 L705.1 219.9 L707.7 221.8 L710.3 223.3 L712.9 223.6 L715.5 226.2 L718.1 228.3 L720.7 229.6 L723.3 232.2 L725.9 235.2 L728.6 238.1 L731.2 238.5 L733.8 236.3 L736.4 234.7 L739.0 237.5 L741.6 239.3 L744.2 242.6 L746.8 244.4 L749.4 245.9 L752.0 249.3 L754.6 250.9 L757.2 250.8 L759.8 249.6 L762.5 247.9 L765.1 245.0 L767.7 242.0 L770.3 241.6 L772.9 245.2 L775.5 249.2 L778.1 251.0 L780.7 251.4 L783.3 252.2 L785.9 251.8 L788.5 251.9 L791.1 250.4 L793.7 248.0 L796.3 244.5 L799.0 243.2 L801.6 244.8 L804.2 248.5 L806.8 249.4 L809.4 249.9 L812.0 250.5 L814.6 251.4 L817.2 251.4 L819.8 251.1 L822.4 251.6 L825.0 251.7 L827.6 251.4 L830.2 250.7 L832.9 247.1 L835.5 244.8 L838.1 244.4 L840.7 242.2 L843.3 239.3 L845.9 235.1 L848.5 233.7 L851.1 236.2 L853.7 236.6 L856.3 239.2 L858.9 240.6 L861.5 242.0 L864.1 239.7 L866.8 239.0 L869.4 238.1 L872.0 238.5 L874.6 242.8 L877.2 246.1 L879.8 244.8 L882.4 247.0 L885.0 244.9 L887.6 241.9 L890.2 241.3 L892.8 239.6 L895.4 240.0 L898.0 244.0 L900.6 246.8 L903.3 250.0 L905.9 249.0 L908.5 246.6 L911.1 249.0 L913.7 249.6 L916.3 251.2 L918.9 254.0 L921.5 254.1 L924.1 252.7 L926.7 250.7 L929.3 253.2 L931.9 255.0 L934.5 254.9 L937.2 254.4 L939.8 253.5 L942.4 252.9 L945.0 253.9 L947.6 255.0 L950.2 255.2 L952.8 255.2 L955.4 254.5 L958.0 255.2 L960.6 253.5 L963.2 253.0 L965.8 253.2 L968.4 253.6 L971.1 253.4 L973.7 252.8 L976.3 253.1 L978.9 254.1 L981.5 253.9 L984.1 254.0 L986.7 252.6 L986.7 270.0 L48.0 270.0Z"/>
+                <path class="line" d="M48.0 117.4 L50.6 120.7 L53.2 121.8 L55.8 120.0 L58.4 122.2 L61.0 122.7 L63.6 121.6 L66.3 119.2 L68.9 119.2 L71.5 119.7 L74.1 119.5 L76.7 121.3 L79.3 124.8 L81.9 122.5 L84.5 119.5 L87.1 118.0 L89.7 121.4 L92.3 122.2 L94.9 119.3 L97.5 117.4 L100.1 115.3 L102.8 114.2 L105.4 111.7 L108.0 106.3 L110.6 104.0 L113.2 99.6 L115.8 95.8 L118.4 92.3 L121.0 90.7 L123.6 86.5 L126.2 83.1 L128.8 79.0 L131.4 75.8 L134.0 72.2 L136.7 68.4 L139.3 64.3 L141.9 59.5 L144.5 55.0 L147.1 50.8 L149.7 46.3 L152.3 42.0 L154.9 39.6 L157.5 35.2 L160.1 36.1 L162.7 38.8 L165.3 43.8 L167.9 47.9 L170.6 52.1 L173.2 56.1 L175.8 60.5 L178.4 63.4 L181.0 67.1 L183.6 71.2 L186.2 73.8 L188.8 76.0 L191.4 78.6 L194.0 81.3 L196.6 85.5 L199.2 89.5 L201.8 93.2 L204.4 93.9 L207.1 91.0 L209.7 88.2 L212.3 83.6 L214.9 79.0 L217.5 77.1 L220.1 81.1 L222.7 89.3 L225.3 91.2 L227.9 93.9 L230.5 97.3 L233.1 101.2 L235.7 107.6 L238.3 112.0 L241.0 114.0 L243.6 117.3 L246.2 119.2 L248.8 119.0 L251.4 116.7 L254.0 115.8 L256.6 114.5 L259.2 113.6 L261.8 113.3 L264.4 113.6 L267.0 117.5 L269.6 119.1 L272.2 119.3 L274.9 118.7 L277.5 120.8 L280.1 124.5 L282.7 126.6 L285.3 126.9 L287.9 123.1 L290.5 120.0 L293.1 116.5 L295.7 113.5 L298.3 112.2 L300.9 109.6 L303.5 108.1 L306.1 110.3 L308.7 113.3 L311.4 116.9 L314.0 120.4 L316.6 125.0 L319.2 128.7 L321.8 126.4 L324.4 123.2 L327.0 125.4 L329.6 126.1 L332.2 124.8 L334.8 123.2 L337.4 120.7 L340.0 118.3 L342.6 114.9 L345.3 113.3 L347.9 116.7 L350.5 122.0 L353.1 127.3 L355.7 131.8 L358.3 136.0 L360.9 141.1 L363.5 146.4 L366.1 149.1 L368.7 151.0 L371.3 148.1 L373.9 147.5 L376.5 146.5 L379.2 145.9 L381.8 145.1 L384.4 146.8 L387.0 150.3 L389.6 150.1 L392.2 149.5 L394.8 150.8 L397.4 153.3 L400.0 156.8 L402.6 161.5 L405.2 162.0 L407.8 167.2 L410.4 172.5 L413.0 172.1 L415.7 169.1 L418.3 163.7 L420.9 165.7 L423.5 169.2 L426.1 173.0 L428.7 174.6 L431.3 178.9 L433.9 183.5 L436.5 187.1 L439.1 188.8 L441.7 191.1 L444.3 194.4 L446.9 196.6 L449.6 200.0 L452.2 202.0 L454.8 205.6 L457.4 206.5 L460.0 208.5 L462.6 209.5 L465.2 210.9 L467.8 209.6 L470.4 209.1 L473.0 210.7 L475.6 210.1 L478.2 210.1 L480.8 210.0 L483.5 211.2 L486.1 212.1 L488.7 209.3 L491.3 205.9 L493.9 202.2 L496.5 199.3 L499.1 200.0 L501.7 203.7 L504.3 209.2 L506.9 204.5 L509.5 208.5 L512.1 211.3 L514.7 209.0 L517.3 205.0 L520.0 201.6 L522.6 197.7 L525.2 195.8 L527.8 192.0 L530.4 189.2 L533.0 188.4 L535.6 185.8 L538.2 184.0 L540.8 184.7 L543.4 191.3 L546.0 196.6 L548.6 198.4 L551.2 194.8 L553.9 191.5 L556.5 189.4 L559.1 188.8 L561.7 187.6 L564.3 184.9 L566.9 182.0 L569.5 179.8 L572.1 181.6 L574.7 183.0 L577.3 181.8 L579.9 180.3 L582.5 179.5 L585.1 182.9 L587.8 185.9 L590.4 189.4 L593.0 186.4 L595.6 182.4 L598.2 179.9 L600.8 175.7 L603.4 175.9 L606.0 174.1 L608.6 174.2 L611.2 179.4 L613.8 178.6 L616.4 177.8 L619.0 174.9 L621.6 174.3 L624.3 171.8 L626.9 175.7 L629.5 178.9 L632.1 186.3 L634.7 189.5 L637.3 188.1 L639.9 190.0 L642.5 193.8 L645.1 197.4 L647.7 199.5 L650.3 205.2 L652.9 210.4 L655.5 213.3 L658.2 212.5 L660.8 210.1 L663.4 208.8 L666.0 205.9 L668.6 204.7 L671.2 207.4 L673.8 207.7 L676.4 208.1 L679.0 210.2 L681.6 207.9 L684.2 206.4 L686.8 210.2 L689.4 212.0 L692.0 214.7 L694.7 216.4 L697.3 219.3 L699.9 217.8 L702.5 217.6 L705.1 219.9 L707.7 221.8 L710.3 223.3 L712.9 223.6 L715.5 226.2 L718.1 228.3 L720.7 229.6 L723.3 232.2 L725.9 235.2 L728.6 238.1 L731.2 238.5 L733.8 236.3 L736.4 234.7 L739.0 237.5 L741.6 239.3 L744.2 242.6 L746.8 244.4 L749.4 245.9 L752.0 249.3 L754.6 250.9 L757.2 250.8 L759.8 249.6 L762.5 247.9 L765.1 245.0 L767.7 242.0 L770.3 241.6 L772.9 245.2 L775.5 249.2 L778.1 251.0 L780.7 251.4 L783.3 252.2 L785.9 251.8 L788.5 251.9 L791.1 250.4 L793.7 248.0 L796.3 244.5 L799.0 243.2 L801.6 244.8 L804.2 248.5 L806.8 249.4 L809.4 249.9 L812.0 250.5 L814.6 251.4 L817.2 251.4 L819.8 251.1 L822.4 251.6 L825.0 251.7 L827.6 251.4 L830.2 250.7 L832.9 247.1 L835.5 244.8 L838.1 244.4 L840.7 242.2 L843.3 239.3 L845.9 235.1 L848.5 233.7 L851.1 236.2 L853.7 236.6 L856.3 239.2 L858.9 240.6 L861.5 242.0 L864.1 239.7 L866.8 239.0 L869.4 238.1 L872.0 238.5 L874.6 242.8 L877.2 246.1 L879.8 244.8 L882.4 247.0 L885.0 244.9 L887.6 241.9 L890.2 241.3 L892.8 239.6 L895.4 240.0 L898.0 244.0 L900.6 246.8 L903.3 250.0 L905.9 249.0 L908.5 246.6 L911.1 249.0 L913.7 249.6 L916.3 251.2 L918.9 254.0 L921.5 254.1 L924.1 252.7 L926.7 250.7 L929.3 253.2 L931.9 255.0 L934.5 254.9 L937.2 254.4 L939.8 253.5 L942.4 252.9 L945.0 253.9 L947.6 255.0 L950.2 255.2 L952.8 255.2 L955.4 254.5 L958.0 255.2 L960.6 253.5 L963.2 253.0 L965.8 253.2 L968.4 253.6 L971.1 253.4 L973.7 252.8 L976.3 253.1 L978.9 254.1 L981.5 253.9 L984.1 254.0 L986.7 252.6"/>
+                <line class="cross" id="cross" x1="-10" x2="-10" y1="14" y2="270"/>
+                <circle class="cross-dot" id="cross-dot" r="5" cx="-10" cy="-10"/>
+                <rect id="hit" x="48" y="0" width="940" height="300" fill="transparent"/>
+              </svg>
+            </figure>
+            <details class="table-view">
+              <summary>View as table</summary>
+              <table><thead><tr><th>Mile</th><th>Elevation (ft)</th><th>Elapsed</th></tr></thead><tbody><tr><td>0</td><td>3,384</td><td>0:00</td></tr><tr><td>1</td><td>3,351</td><td>0:10</td></tr><tr><td>2</td><td>3,417</td><td>0:21</td></tr><tr><td>3</td><td>3,921</td><td>0:35</td></tr><tr><td>4</td><td>4,563</td><td>0:50</td></tr><tr><td>5</td><td>4,228</td><td>1:08</td></tr><tr><td>6</td><td>3,751</td><td>1:16</td></tr><tr><td>7</td><td>3,699</td><td>1:29</td></tr><tr><td>8</td><td>3,430</td><td>1:39</td></tr><tr><td>9</td><td>3,240</td><td>1:49</td></tr><tr><td>10</td><td>3,449</td><td>2:02</td></tr><tr><td>11</td><td>3,293</td><td>2:12</td></tr><tr><td>12</td><td>3,014</td><td>2:22</td></tr><tr><td>13</td><td>2,870</td><td>2:33</td></tr><tr><td>14</td><td>2,530</td><td>2:43</td></tr><tr><td>15</td><td>2,268</td><td>2:57</td></tr><tr><td>16</td><td>1,924</td><td>3:10</td></tr><tr><td>17</td><td>2,001</td><td>3:23</td></tr><tr><td>18</td><td>2,016</td><td>3:46</td></tr><tr><td>19</td><td>2,230</td><td>4:02</td></tr><tr><td>20</td><td>2,409</td><td>4:17</td></tr><tr><td>21</td><td>2,369</td><td>4:32</td></tr><tr><td>22</td><td>2,496</td><td>4:49</td></tr><tr><td>23</td><td>2,102</td><td>5:01</td></tr><tr><td>24</td><td>1,973</td><td>5:15</td></tr><tr><td>25</td><td>1,815</td><td>5:29</td></tr><tr><td>26</td><td>1,544</td><td>5:41</td></tr><tr><td>27</td><td>1,323</td><td>5:55</td></tr><tr><td>28</td><td>1,297</td><td>6:17</td></tr><tr><td>29</td><td>1,336</td><td>6:31</td></tr><tr><td>30</td><td>1,301</td><td>6:43</td></tr><tr><td>31</td><td>1,482</td><td>7:00</td></tr><tr><td>32</td><td>1,360</td><td>7:12</td></tr><tr><td>33</td><td>1,365</td><td>7:27</td></tr><tr><td>34</td><td>1,236</td><td>7:38</td></tr><tr><td>35</td><td>1,258</td><td>7:48</td></tr><tr><td>36</td><td>1,272</td><td>7:58</td></tr><tr><td>36.0</td><td>1,272</td><td>7:58</td></tr></tbody></table>
+            </details>
+            <p class="source">From my GPS watch recording on Nov 7, 2020. The official record time is on FastestKnownTime.</p>
+          </div>
+
+          <ul class="log">
+            <li>
+              <a href="https://ultrasignup.com/results_participant.aspx?fname=Tyler&amp;lname=Lahti" target="_blank" rel="noopener noreferrer">
+                <span class="kind">Races</span>
+                <span class="title">Ultra results<span class="desc">Every finish line, on UltraSignup.</span></span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://peakbagger.com/climber/climber.aspx?cid=31816" target="_blank" rel="noopener noreferrer">
+                <span class="kind">Summits</span>
+                <span class="title">Peakbagger log<span class="desc">The running list of peaks climbed.</span></span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://trailrunner.com/trail-news/25th-anniversary-challenge-trail-runner-profile-tyler-lahti/" target="_blank" rel="noopener noreferrer">
+                <span class="kind">Press</span>
+                <span class="title">Trail Runner Magazine<span class="desc">Profiled for the 25th Anniversary Challenge.</span></span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photos -->
+    <section class="block" id="photos">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">03 — Photos</span>
+          <div>
+            <h2>The view from up there</h2>
+            <p>Landscapes from the ground and the air. Free to use under Creative Commons.</p>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="https://live.staticflickr.com/65535/51836169426_e3ae10142a_k.jpg" alt="Oak Mountain Lake" loading="lazy" decoding="async">
+            <figcaption><span class="place">Oak Mountain Lake</span><span class="credit">Tyler Lahti<br>CC BY-SA 2.0</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://live.staticflickr.com/65535/51793067154_205dadb22c_k.jpg" alt="Downtown Connector" loading="lazy" decoding="async">
+            <figcaption><span class="place">Downtown Connector</span><span class="credit">Lahti213<br>CC BY-SA 4.0</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://live.staticflickr.com/65535/51799008042_e3d33a86d3_k.jpg" alt="Aunt Fanny's Cabin" loading="lazy" decoding="async">
+            <figcaption><span class="place">Aunt Fanny's Cabin</span><span class="credit">Tyler Lahti<br>CC BY-SA 2.0</span></figcaption>
+          </figure>
+        </div>
+        <div class="gallery-foot">
+          <span>More drone shots on Instagram, full-resolution originals on Flickr.</span>
+          <a href="https://www.flickr.com/people/190991262@N04/" target="_blank" rel="noopener noreferrer">Browse the full archive →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elsewhere -->
+    <section class="block" id="elsewhere">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">04 — Elsewhere</span>
+          <div>
+            <h2>Find me around the web</h2>
+          </div>
+        </div>
+        <div class="links">
+          <a class="link-card" href="https://www.instagram.com/lahti_drone" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+            <strong>Dronestagram</strong>
+            <span>Mountains and trails from above.</span>
+            <span class="handle">@lahti_drone</span>
+          </a>
+          <a class="link-card" href="https://www.flickr.com/people/190991262@N04/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4" fill="currentColor"/></svg>
+            <strong>Flickr</strong>
+            <span>Outdoor photography, Creative Commons licensed.</span>
+            <span class="handle">flickr.com/people/190991262@N04</span>
+          </a>
+          <a class="link-card" href="https://en.wikipedia.org/wiki/Special:Contributions/Lahti213" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <strong>Wikipedia</strong>
+            <span>Edits and photo contributions.</span>
+            <span class="handle">User:Lahti213</span>
+          </a>
+        </div>
+        <div class="contact">
+          <div>
+            <strong>Say hello</strong>
+            <span>Want to use a photo, talk trails, or compare notes on running with a baby? Drop me a line.</span>
+          </div>
+          <a class="btn btn-primary js-email" href="#elsewhere" data-u="3sremoob_nees" data-d="moc.duolci">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span class="js-email-label">Email me</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Tyler Lahti. Photography licensed under Creative Commons.</span>
+      <span class="foot-links"><a class="js-email" href="#elsewhere" data-u="3sremoob_nees" data-d="moc.duolci">Email</a> · <a href="reading.html">Reading</a> · <a href="claude.html">Claude</a> · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Email is stored reversed and split so scrapers reading the source don't find it.
+    document.querySelectorAll('.js-email').forEach(a => {
+      a.addEventListener('click', e => {
+        const rev = s => s.split('').reverse().join('');
+        const addr = rev(a.dataset.u) + String.fromCharCode(64) + rev(a.dataset.d);
+        a.href = 'mailto:' + addr;
+        document.querySelectorAll('.js-email-label').forEach(l => { l.textContent = addr; });
+      });
+    });
+  </script>
+  <script>
+    (() => {
+      const P = [[0.0,3384,232.6,30.0,0],[0.1,3333,232.0,33.6,63],[0.2,3315,233.2,36.8,121],[0.3,3343,231.9,40.0,184],[0.4,3309,229.6,42.7,247],[0.5,3301,226.7,45.5,314],[0.6,3318,228.6,48.5,383],[0.7,3356,229.0,51.1,451],[0.8,3356,227.1,53.0,509],[0.9,3349,223.4,52.6,567],[1.0,3351,220.2,54.6,629],[1.1,3323,217.3,56.4,687],[1.2,3268,214.2,57.5,746],[1.3,3304,211.2,57.4,817],[1.4,3352,207.9,58.3,888],[1.5,3375,205.5,60.9,961],[1.6,3322,201.9,60.6,1021],[1.7,3310,199.9,61.7,1088],[1.8,3354,199.5,64.8,1158],[1.9,3385,201.1,68.3,1240],[2.0,3417,201.7,71.4,1314],[2.1,3435,200.7,74.4,1374],[2.2,3474,202.3,77.5,1439],[2.3,3558,199.3,78.9,1540],[2.4,3593,196.1,78.2,1618],[2.5,3663,193.1,80.3,1698],[2.6,3722,190.3,82.4,1776],[2.7,3777,187.1,83.8,1862],[2.8,3801,186.5,85.4,1939],[2.9,3867,190.2,86.4,2019],[3.0,3921,189.3,87.2,2144],[3.1,3985,186.5,89.5,2220],[3.2,4035,186.7,93.0,2295],[3.3,4091,185.1,96.1,2371],[3.4,4150,185.0,98.5,2445],[3.5,4214,186.8,101.1,2568],[3.6,4289,188.0,102.9,2654],[3.7,4360,189.1,103.7,2739],[3.8,4425,189.4,105.7,2828],[3.9,4496,192.1,104.4,2923],[4.0,4563,191.7,108.2,3015],[4.1,4600,191.9,112.0,3085],[4.2,4669,191.8,116.0,3163],[4.3,4655,190.4,117.3,3529],[4.4,4613,187.4,120.1,3581],[4.5,4534,185.0,121.5,3626],[4.6,4470,184.1,119.8,3684],[4.7,4405,183.2,119.3,3741],[4.8,4342,182.5,117.8,3794],[4.9,4274,180.2,118.6,3850],[5.0,4228,180.0,121.8,4089],[5.1,4171,179.8,125.7,4148],[5.2,4107,177.9,128.9,4201],[5.3,4066,176.2,132.4,4246],[5.4,4031,173.6,134.7,4294],[5.5,3990,170.8,136.5,4347],[5.6,3949,170.8,140.3,4397],[5.7,3883,170.0,142.0,4447],[5.8,3820,168.5,142.5,4507],[5.9,3762,168.2,146.0,4563],[6.0,3751,167.9,149.6,4618],[6.1,3797,167.0,153.2,4681],[6.2,3840,165.8,153.7,4757],[6.3,3913,164.8,152.3,4842],[6.4,3985,163.0,154.1,4928],[6.5,4014,162.3,157.7,5069],[6.6,3951,163.4,160.3,5121],[6.7,3824,163.9,162.1,5197],[6.8,3793,160.0,161.5,5255],[6.9,3752,156.4,162.0,5310],[7.0,3699,155.2,165.3,5369],[7.1,3638,155.5,168.9,5421],[7.2,3538,154.2,169.3,5513],[7.3,3469,153.1,170.5,5568],[7.4,3437,151.2,173.4,5622],[7.5,3386,147.6,173.6,5685],[7.6,3357,144.0,172.5,5738],[7.7,3360,140.2,173.0,5800],[7.8,3396,138.6,176.6,5864],[7.9,3409,135.7,176.9,5937],[8.0,3430,133.5,174.2,5999],[8.1,3444,130.6,176.2,6057],[8.2,3449,129.4,179.9,6116],[8.3,3443,128.6,183.7,6171],[8.4,3383,127.3,187.3,6231],[8.5,3358,125.9,190.3,6296],[8.6,3354,122.4,189.0,6356],[8.7,3364,120.0,186.8,6415],[8.8,3331,117.0,186.7,6477],[8.9,3273,115.5,189.0,6530],[9.0,3240,114.8,190.5,6590],[9.1,3236,112.0,190.7,6646],[9.2,3295,109.4,192.2,6745],[9.3,3343,106.5,193.8,6809],[9.4,3398,104.2,197.0,6903],[9.5,3445,102.5,200.3,6988],[9.6,3465,100.5,203.3,7062],[9.7,3507,102.3,205.6,7135],[9.8,3530,100.5,208.9,7196],[9.9,3495,100.0,212.8,7267],[10.0,3449,99.4,216.6,7323],[10.1,3392,96.8,218.9,7386],[10.2,3337,97.5,222.6,7439],[10.3,3266,99.2,225.7,7495],[10.4,3208,98.0,228.8,7550],[10.5,3243,100.2,231.1,7626],[10.6,3293,99.8,234.9,7709],[10.7,3259,100.7,238.6,7765],[10.8,3249,98.3,241.0,7818],[10.9,3268,94.9,241.6,7880],[11.0,3293,91.8,243.3,7943],[11.1,3333,89.9,245.5,8014],[11.2,3370,89.3,249.3,8072],[11.3,3423,86.5,251.5,8158],[11.4,3449,83.3,251.3,8241],[11.5,3396,80.0,252.0,8300],[11.6,3312,77.3,255.0,8356],[11.7,3230,76.2,256.8,8418],[11.8,3159,74.7,256.2,8472],[11.9,3094,74.4,259.2,8523],[12.0,3014,72.3,260.5,8579],[12.1,2931,70.9,263.8,8634],[12.2,2889,68.3,265.8,8693],[12.3,2859,67.7,269.3,8746],[12.4,2904,64.9,271.2,8814],[12.5,2914,61.8,272.2,8886],[12.6,2929,58.1,271.2,8948],[12.7,2939,54.4,271.0,9016],[12.8,2952,51.0,270.2,9075],[12.9,2925,47.7,272.0,9135],[13.0,2870,44.3,273.1,9199],[13.1,2873,44.0,275.4,9252],[13.2,2883,42.5,279.0,9304],[13.3,2863,40.0,280.2,9359],[13.4,2824,40.7,282.7,9405],[13.5,2768,41.4,286.4,9464],[13.6,2696,41.5,289.3,9526],[13.7,2688,39.4,292.0,9587],[13.8,2606,38.4,295.3,9646],[13.9,2523,39.9,296.6,9727],[14.0,2530,43.0,298.1,9785],[14.1,2577,45.1,301.1,9852],[14.2,2661,47.2,302.4,9970],[14.3,2630,49.7,302.5,10047],[14.4,2575,53.2,301.8,10104],[14.5,2515,56.7,302.2,10170],[14.6,2491,59.8,301.6,10237],[14.7,2424,63.8,301.8,10296],[14.8,2351,66.1,304.3,10354],[14.9,2295,68.4,306.0,10414],[15.0,2268,68.6,307.4,10646],[15.1,2233,70.8,307.0,10860],[15.2,2182,73.0,309.4,10915],[15.3,2147,76.0,309.4,10977],[15.4,2093,79.3,310.1,11024],[15.5,2062,81.5,312.7,11078],[15.6,2007,82.4,314.4,11141],[15.7,1992,82.7,313.3,11241],[15.8,1961,84.6,315.8,11298],[15.9,1946,88.2,317.4,11364],[16.0,1924,91.9,316.7,11416],[16.1,1943,93.0,319.9,11491],[16.2,1951,95.6,320.9,11617],[16.3,1927,97.0,323.6,11695],[16.4,1936,99.1,326.6,11762],[16.5,1936,99.0,329.6,11834],[16.6,1938,100.3,332.1,11907],[16.7,1919,96.8,332.2,11969],[16.8,1904,93.9,331.3,12036],[16.9,1949,91.2,332.7,12121],[17.0,2001,90.3,335.4,12203],[17.1,2060,86.7,335.1,12279],[17.2,2104,83.4,335.8,12357],[17.3,2094,80.1,337.1,12421],[17.4,2036,76.3,336.5,12497],[17.5,1950,77.4,339.0,12884],[17.6,2024,76.1,336.9,13181],[17.7,1961,76.8,338.8,13287],[17.8,1917,77.7,341.6,13395],[17.9,1953,74.3,343.7,13469],[18.0,2016,77.0,344.5,13608],[18.1,2068,80.7,344.8,13712],[18.2,2129,83.4,347.0,13892],[18.3,2159,84.8,349.3,13963],[18.4,2218,85.7,352.3,14060],[18.5,2263,87.9,354.2,14161],[18.6,2275,90.5,355.7,14226],[18.7,2315,93.7,353.9,14310],[18.8,2344,97.6,353.2,14414],[18.9,2333,100.9,351.5,14481],[19.0,2230,103.3,351.1,14552],[19.1,2147,104.0,354.6,14611],[19.2,2118,106.9,356.2,14694],[19.3,2175,109.5,356.2,14838],[19.4,2226,112.4,356.3,14928],[19.5,2260,113.5,359.6,15008],[19.6,2268,114.0,363.2,15077],[19.7,2288,116.5,363.3,15199],[19.8,2329,120.0,364.7,15322],[19.9,2375,121.7,364.9,15400],[20.0,2409,121.2,367.5,15469],[20.1,2381,122.2,370.9,15534],[20.2,2359,123.6,374.0,15606],[20.3,2378,122.6,377.2,15686],[20.4,2402,122.4,381.0,15768],[20.5,2414,124.2,383.8,15832],[20.6,2361,126.5,383.4,15956],[20.7,2314,128.5,381.3,16029],[20.8,2259,131.2,381.2,16106],[20.9,2306,133.9,383.9,16226],[21.0,2369,134.1,387.2,16345],[21.1,2408,137.1,387.9,16465],[21.2,2474,140.0,390.0,16598],[21.3,2471,142.2,387.3,16740],[21.4,2499,143.9,384.1,16833],[21.5,2497,146.2,384.8,16926],[21.6,2415,149.0,384.7,17001],[21.7,2428,151.2,381.7,17084],[21.8,2440,154.3,379.4,17173],[21.9,2486,157.1,377.1,17286],[22.0,2496,160.8,376.5,17379],[22.1,2534,163.2,373.8,17488],[22.2,2474,166.1,372.8,17562],[22.3,2423,169.9,371.7,17629],[22.4,2308,173.4,372.8,17692],[22.5,2258,177.4,372.6,17757],[22.6,2280,181.0,373.1,17827],[22.7,2250,184.9,373.4,17894],[22.8,2190,188.7,373.1,17955],[22.9,2135,191.9,374.9,18023],[23.0,2102,195.4,373.6,18090],[23.1,2013,196.1,370.6,18175],[23.2,1932,198.9,368.8,18252],[23.3,1886,201.9,368.1,18317],[23.4,1898,203.6,366.8,18432],[23.5,1936,206.9,366.5,18548],[23.6,1957,210.4,365.7,18608],[23.7,2001,213.2,362.9,18723],[23.8,2021,215.8,362.2,18808],[23.9,1978,218.5,364.5,18888],[24.0,1973,221.6,366.8,18956],[24.1,1967,224.5,369.2,19036],[24.2,1934,227.8,371.3,19097],[24.3,1970,230.6,373.9,19182],[24.4,1993,233.1,375.6,19294],[24.5,1934,236.9,374.9,19358],[24.6,1906,240.7,374.2,19424],[24.7,1864,243.8,372.8,19499],[24.8,1837,247.2,373.4,19570],[24.9,1792,248.6,376.4,19680],[25.0,1815,251.7,377.7,19766],[25.1,1818,255.1,377.2,19831],[25.2,1783,258.8,376.3,19892],[25.3,1753,256.9,379.4,19983],[25.4,1729,258.2,382.9,20076],[25.5,1725,261.3,381.9,20152],[25.6,1684,265.0,382.9,20225],[25.7,1651,268.7,382.3,20285],[25.8,1631,271.8,383.3,20352],[25.9,1590,274.9,384.7,20418],[26.0,1544,277.7,386.3,20489],[26.1,1499,279.5,388.4,20551],[26.2,1492,281.4,388.4,20649],[26.3,1526,284.4,386.3,20770],[26.4,1552,287.7,384.2,20882],[26.5,1508,291.1,384.4,20984],[26.6,1479,294.9,384.2,21050],[26.7,1428,297.5,384.7,21114],[26.8,1400,300.2,382.1,21213],[26.9,1377,303.7,380.4,21281],[27.0,1323,307.0,378.6,21345],[27.1,1299,309.3,378.1,21462],[27.2,1300,309.5,377.3,22087],[27.3,1318,310.8,373.5,22157],[27.4,1346,310.0,370.0,22228],[27.5,1390,311.0,369.0,22308],[27.6,1438,314.2,370.0,22393],[27.7,1443,316.9,368.0,22486],[27.8,1388,319.2,365.6,22548],[27.9,1325,319.9,362.9,22614],[28.0,1297,319.3,359.0,22678],[28.1,1291,317.0,356.1,22776],[28.2,1278,318.5,352.8,22843],[28.3,1285,321.8,351.4,22918],[28.4,1283,325.3,349.9,22987],[28.5,1307,328.7,349.2,23063],[28.6,1343,330.0,345.7,23164],[28.7,1399,333.5,344.3,23277],[28.8,1418,335.2,340.9,23339],[28.9,1393,336.7,337.9,23406],[29.0,1336,338.4,336.1,23475],[29.1,1322,341.8,336.0,23538],[29.2,1314,343.0,332.6,23598],[29.3,1305,341.7,329.1,23655],[29.4,1291,343.8,327.1,23742],[29.5,1291,346.4,329.7,23804],[29.6,1295,349.0,332.6,23864],[29.7,1288,351.3,334.4,23979],[29.8,1286,354.4,333.5,24058],[29.9,1290,357.1,330.8,24158],[30.0,1301,358.7,327.3,24222],[30.1,1358,361.6,326.0,24324],[30.2,1394,363.8,325.0,24471],[30.3,1400,367.0,326.2,24581],[30.4,1434,369.1,323.7,24669],[30.5,1479,371.4,320.9,24791],[30.6,1545,374.2,318.6,24908],[30.7,1567,376.1,315.5,24984],[30.8,1528,377.0,314.0,25073],[30.9,1522,379.2,316.5,25176],[31.0,1482,379.6,319.7,25232],[31.1,1459,382.3,318.8,25290],[31.2,1438,383.3,316.2,25353],[31.3,1474,385.8,317.9,25433],[31.4,1484,388.4,315.2,25499],[31.5,1498,390.8,313.2,25592],[31.6,1492,393.5,315.4,25658],[31.7,1425,397.1,314.6,25716],[31.8,1373,396.4,312.7,25781],[31.9,1394,398.3,309.8,25875],[32.0,1360,398.3,306.3,25943],[32.1,1392,400.4,306.5,26039],[32.2,1439,401.6,303.2,26127],[32.3,1449,402.7,300.9,26236],[32.4,1475,404.9,299.2,26351],[32.5,1468,407.9,298.5,26453],[32.6,1407,410.7,295.8,26511],[32.7,1362,414.6,295.4,26577],[32.8,1312,414.2,292.9,26645],[32.9,1328,416.2,290.2,26722],[33.0,1365,419.2,291.4,26828],[33.1,1328,421.1,289.0,26891],[33.2,1318,424.5,290.5,26951],[33.3,1293,428.3,290.8,27017],[33.4,1250,428.3,287.5,27078],[33.5,1249,430.0,289.3,27158],[33.6,1270,432.9,291.2,27257],[33.7,1301,432.7,294.8,27323],[33.8,1262,436.2,295.5,27371],[33.9,1234,439.5,293.5,27427],[34.0,1236,442.6,291.1,27489],[34.1,1244,445.3,288.4,27545],[34.2,1258,446.0,284.5,27604],[34.3,1267,447.6,282.7,27673],[34.4,1252,451.2,281.4,27733],[34.5,1234,454.4,279.1,27793],[34.6,1232,455.3,275.5,27852],[34.7,1232,455.0,271.7,27910],[34.8,1242,455.7,267.9,27971],[34.9,1232,456.9,264.8,28041],[35.0,1258,459.2,261.9,28112],[35.1,1265,463.1,260.9,28179],[35.2,1262,466.9,261.5,28237],[35.3,1256,470.3,260.1,28291],[35.4,1260,472.3,256.9,28354],[35.5,1268,474.1,253.6,28416],[35.6,1264,474.2,249.6,28476],[35.7,1248,475.8,246.6,28536],[35.8,1251,477.1,245.2,28598],[35.9,1250,480.3,244.8,28647],[36.0,1272,481.9,241.2,28710]];
+      const tot = 36.05, L = 48, W = 940, T = 14, H = 256, lo = 1000, hi = 5000;
+      const svg = document.getElementById('profile'); if (!svg) return;
+      const hit = document.getElementById('hit'), cross = document.getElementById('cross'),
+            cdot = document.getElementById('cross-dot'), rdot = document.getElementById('route-dot'),
+            out = document.getElementById('readout'), idle = out.textContent;
+      const hm = s => Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+      function show(i) {
+        const p = P[i], x = L + p[0] / tot * W, y = T + (1 - (p[1] - lo) / (hi - lo)) * H;
+        cross.setAttribute('x1', x); cross.setAttribute('x2', x);
+        cdot.setAttribute('cx', x); cdot.setAttribute('cy', y);
+        rdot.setAttribute('cx', p[2]); rdot.setAttribute('cy', p[3]);
+        svg.classList.add('active'); rdot.classList.add('active');
+        out.textContent = 'Mile ' + p[0].toFixed(1) + ' · ' + p[1].toLocaleString() + ' ft · ' + hm(p[4]) + ' elapsed';
+      }
+      function move(e) {
+        const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * 1000;
+        const m = Math.max(0, Math.min(tot, (vx - L) / W * tot));
+        show(Math.min(P.length - 1, Math.round(m * 10)));
+      }
+      function leave() { svg.classList.remove('active'); rdot.classList.remove('active'); out.textContent = idle; }
+      hit.addEventListener('pointermove', move);
+      hit.addEventListener('pointerdown', move);
+      hit.addEventListener('pointerleave', leave);
+    })();
+  </script>
+</body>
+</html>
